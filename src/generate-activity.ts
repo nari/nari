@@ -21,7 +21,7 @@ const colors=['#172f43','#24516a','#2e8194','#51bac5','#a2e8e5'];
 const color=(n:number)=>colors[n===0?0:n<25?1:n<50?2:n<100?3:4];
 const X=111, step=1037/weeks.length, base=363;
 rect(0,0,1200,650,'#0c1d2c');rect(0,0,1200,3,'#22485d');rect(0,647,1200,3,'#22485d');
-rect(48,35,4,24,'#78d5dc');txt(64,55,'CONTRIBUTION CITY',24,'#78d5dc',700);txt(1150,55,'@nari · '+data.start+' — '+data.end,18,'#85a6b7',400,'end');
+rect(48,35,4,24,'#78d5dc');txt(64,55,'CONTRIBUTION CITY',24,'#78d5dc',700);
 const metrics=[[48,fmt(sum),'CONTRIBUTIONS'],[450,fmt(active)+' / '+counts.length,'ACTIVE DAYS'],[858,fmt(peak),'BUSIEST DAY']];
 metrics.forEach(([x,v,label])=>{txt(Number(x),116,String(v),43,'#d5e0de',700);txt(Number(x),141,String(label),17,'#85a6b7',600)});
 txt(1150,141,peakDay,16,'#85a6b7',400,'end');
