@@ -38,34 +38,21 @@ let aboutM=rect(MX,36,4,20,cyan)+txt(38,52,'ABOUT ME',F.label,cyan,600,true), ay
 for(const line of cfg.role.split(' · ')){aboutM+=txt(MX,ay,line,F.heading,pale,650);ay+=32}
 for(const paragraph of cfg.about){ay+=10;for(const line of wrap(paragraph,40)){aboutM+=txt(MX,ay,line,F.body,muted);ay+=30}}
 save('about-mobile.svg',svg(ay+4,'About me',aboutM,MW));
-type Category={title:string,items:string[]};
-const stackAlt=cfg.stack.map((c:Category)=>c.title+': '+c.items.join(', ')).join('; ');
-if(cfg.stack.length){
- for(const [file,left,width,size,chip] of [['stack.svg',48,1200,22,42],['stack-mobile.svg',MX,MW,F.label,34]] as const){
- let stack=rect(left,40,4,24,cyan)+txt(left+16,60,'TECH STACK',size,cyan,600,true), y=108;
- for(const c of cfg.stack as Category[]){
-  stack+=txt(left,y,c.title,Math.min(21,size),muted,600);y+=16;
-  let x=left;
-  for(const s of c.items){
-   // SVG cannot measure text, so estimate the width per character to size and wrap chips.
-   const w=Math.ceil(s.length*12.5*size/22)+34;
-   if(x+w>width-left){x=left;y+=chip+10}
-   stack+=rect(x,y,w,chip,panel)+rect(x,y,3,chip,cyan)+txt(x+17,y+chip/2+Math.round(size/3),s,size,pale,500);
-   x+=w+10;
-  }
-  y+=chip+40;
- }
- save(file,svg(y-8,'Tech stack',stack,width));
- }
-}
+type Badge={name:string,color:string,logo?:string};
+type Category={title:string,items:Badge[]};
+// The tech stack uses Shields.io badges instead of an SVG panel, so it wraps naturally on any screen.
+const badge=(b:Badge)=>{
+ const label=encodeURIComponent(b.name.replace(/-/g,'--').replace(/_/g,'__').replace(/ /g,'_'));
+ return `<img src="${esc(`https://img.shields.io/badge/${label}-${b.color}?style=flat-square${b.logo?`&logo=${b.logo}&logoColor=white`:''}`)}" alt="${esc(b.name)}">`;
+};
+const stack=cfg.stack.length?'\n\n<h2>Tech Stack</h2>\n\n'+cfg.stack.map((c:Category)=>`<p><strong>${esc(c.title)}</strong><br>\n${c.items.map(badge).join('\n')}</p>`).join('\n\n'):'';
 const parts:Array<{file:string,alt:string,url?:string}>=[
  {file:'header.svg',alt:cfg.name+' (@'+cfg.handle+') — '+cfg.headline},
  {file:'cat.svg',alt:'An animated rainy night with a sleeping gray-and-white cat'},
- {file:'about.svg',alt:cfg.role+' — '+cfg.about.join(' ')},
- ...(cfg.stack.length?[{file:'stack.svg',alt:'Tech stack — '+stackAlt}]:[])
+ {file:'about.svg',alt:cfg.role+' — '+cfg.about.join(' ')}
 ];
 const activity=JSON.parse(readFileSync(resolve(root,'data/activity-summary.json'),'utf8'));
 parts.splice(2,0,{file:'activity.svg',alt:`Contribution City: ${activity.sum} contributions across ${activity.days} days (${activity.start} to ${activity.end}); ${activity.active} active days; peak day ${activity.peak}. Weekly totals are building heights; daily counts are calendar colors.`});
 const md=parts.map(p=>{const img=`<picture><source media="(max-width: 600px)" srcset="./assets/${p.file.replace('.svg','-mobile.svg')}"><img src="./assets/${p.file}" width="100%" alt="${esc(p.alt)}"></picture>`;return p.url?`<a href="${esc(p.url)}">${img}</a>`:img}).join('\n\n');
-writeFileSync(resolve(root,'README.md'),md+'\n');
+writeFileSync(resolve(root,'README.md'),md+stack+'\n');
 console.log(parts.map(p=>p.file).join(', '));

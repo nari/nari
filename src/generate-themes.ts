@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const files=['header','cat','activity','about','stack'].flatMap(f=>[f+'.svg',f+'-mobile.svg']);
+const files=['header','cat','activity','about'].flatMap(f=>[f+'.svg',f+'-mobile.svg']);
 const themes=['morning','evening','night'] as const;
 type Theme=typeof themes[number];
 function jstTheme(date=new Date()):Theme{
@@ -46,6 +46,6 @@ for(const theme of themes){
 const readme=readFileSync(resolve(root,'README.md'),'utf8').replace(/\.\/assets\/(?:themes\/(?:morning|evening|night)\/)?([\w-]+\.svg)/g,'./assets/themes/'+current+'/$1').replace('An animated rainy night with a sleeping gray-and-white cat','An animated rainy city with a sleeping gray-and-white cat');
 writeFileSync(resolve(root,'README.md'),readme);
 // The preview shows exactly what README.md shows.
-const html=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight profile</title><style>body{margin:0;padding:24px 16px;background:#0d1117}main{width:min(860px,100%);margin:auto;display:grid;gap:8px}img{width:100%;display:block}</style><main>${readme}</main></html>`;
+const html=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight profile</title><style>body{margin:0;padding:24px 16px;background:#0d1117;color:#f0f6fc;font:16px/1.5 system-ui}main{width:min(860px,100%);margin:auto;display:grid;gap:8px}img[width]{width:100%;display:block}h2{margin:16px 0 0;padding-bottom:6px;border-bottom:1px solid #3d444d}p{margin:0 0 8px}</style><main>${readme}</main></html>`;
 writeFileSync(resolve(root,'preview.html'),html);
 console.log('Generated 3 themes; current JST theme:',current);

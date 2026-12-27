@@ -10,12 +10,57 @@
     "A proud cat lover — always curious, always building. 🐈"
   ],
   "stack": [
-    { "title": "Languages", "items": ["Ruby", "Java", "TypeScript", "JavaScript", "Swift", "Go", "SQL"] },
-    { "title": "Frameworks, Libraries & Runtimes", "items": ["Ruby on Rails", "Next.js", "React", "Node.js", "Vue.js", "Nuxt", "Tailwind CSS"] },
-    { "title": "Cloud & Infrastructure", "items": ["AWS", "Google Cloud", "Docker", "Terraform", "Vercel", "Cloudflare", "GitHub Actions"] },
-    { "title": "Data & Storage", "items": ["MySQL", "PostgreSQL", "Redis", "BigQuery", "Elasticsearch", "Supabase", "Firebase", "SQLite"] },
-    { "title": "AI Development Tools", "items": ["Codex", "Claude Code", "Cursor", "GitHub Copilot", "Gemini CLI"] },
-    { "title": "AI Engineering", "items": ["MCP", "AI Agents", "RAG", "AI Workflow Automation", "AI-driven Development"] },
-    { "title": "Focus Areas", "items": ["Backend", "Frontend", "Full-stack", "iOS / Mobile", "Infrastructure", "AI & Automation", "Product Development", "Technical Leadership"] }
+    { "title": "Languages", "items": [
+      {"name": "Ruby", "color": "CC342D", "logo": "ruby"},
+      {"name": "Java", "color": "B86B2B", "logo": "openjdk"},
+      {"name": "TypeScript", "color": "3178C6", "logo": "typescript"},
+      {"name": "JavaScript", "color": "A37B00", "logo": "javascript"},
+      {"name": "Swift", "color": "E0452C", "logo": "swift"},
+      {"name": "Go", "color": "007D9C", "logo": "go"},
+      {"name": "SQL", "color": "4A6785"}
+    ] },
+    { "title": "Frontend", "items": [
+      {"name": "Next.js", "color": "24292F", "logo": "nextdotjs"},
+      {"name": "React", "color": "087EA4", "logo": "react"},
+      {"name": "Vue.js", "color": "35946A", "logo": "vuedotjs"},
+      {"name": "Nuxt", "color": "00875A", "logo": "nuxt"},
+      {"name": "Tailwind CSS", "color": "0891B2", "logo": "tailwindcss"}
+    ] },
+    { "title": "Backend", "items": [
+      {"name": "Ruby on Rails", "color": "D30001", "logo": "rubyonrails"},
+      {"name": "Node.js", "color": "3C873A", "logo": "nodedotjs"}
+    ] },
+    { "title": "Cloud & Infrastructure", "items": [
+      {"name": "AWS", "color": "B86E00"},
+      {"name": "Google Cloud", "color": "4285F4", "logo": "googlecloud"},
+      {"name": "Docker", "color": "1D7ED0", "logo": "docker"},
+      {"name": "Terraform", "color": "844FBA", "logo": "terraform"},
+      {"name": "Vercel", "color": "24292F", "logo": "vercel"},
+      {"name": "Cloudflare", "color": "D9700F", "logo": "cloudflare"},
+      {"name": "GitHub Actions", "color": "2088FF", "logo": "githubactions"}
+    ] },
+    { "title": "Data & Storage", "items": [
+      {"name": "MySQL", "color": "4479A1", "logo": "mysql"},
+      {"name": "PostgreSQL", "color": "4169E1", "logo": "postgresql"},
+      {"name": "Redis", "color": "C6302B", "logo": "redis"},
+      {"name": "BigQuery", "color": "4285F4", "logo": "googlebigquery"},
+      {"name": "Elasticsearch", "color": "00857C", "logo": "elasticsearch"},
+      {"name": "Supabase", "color": "2E8B62", "logo": "supabase"},
+      {"name": "Firebase", "color": "C77700", "logo": "firebase"},
+      {"name": "SQLite", "color": "003B57", "logo": "sqlite"}
+    ] },
+    { "title": "AI Development", "items": [
+      {"name": "Codex", "color": "24292F"},
+      {"name": "Claude Code", "color": "C4694B", "logo": "claude"},
+      {"name": "Cursor", "color": "24292F", "logo": "cursor"},
+      {"name": "GitHub Copilot", "color": "6E40C9", "logo": "githubcopilot"},
+      {"name": "Gemini CLI", "color": "3C78D8", "logo": "googlegemini"}
+    ] },
+    { "title": "AI Engineering", "items": [
+      {"name": "MCP", "color": "5F5F5F", "logo": "modelcontextprotocol"},
+      {"name": "AI Agents", "color": "5A67B0"},
+      {"name": "RAG", "color": "1F7A9C"},
+      {"name": "AI Automation", "color": "1F806B"}
+    ] }
   ]
 }
