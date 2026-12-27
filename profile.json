@@ -1,0 +1,21 @@
+{
+  "handle": "nari",
+  "name": "Narimasa Iwabuchi",
+  "headline": "A little code, a little quiet.",
+  "role": "Software Engineer · CEO of Lumos, Inc.",
+  "about": [
+    "I'm a Japanese software engineer with over a decade of experience.",
+    "I build across the stack — from web and iOS to cloud infrastructure.",
+    "AI is an integral part of my development workflow.",
+    "A proud cat lover — always curious, always building. 🐈"
+  ],
+  "stack": [
+    { "title": "Languages", "items": ["Ruby", "Java", "TypeScript", "JavaScript", "Swift", "Go", "SQL"] },
+    { "title": "Frameworks, Libraries & Runtimes", "items": ["Ruby on Rails", "Next.js", "React", "Node.js", "Vue.js", "Nuxt", "Tailwind CSS"] },
+    { "title": "Cloud & Infrastructure", "items": ["AWS", "Google Cloud", "Docker", "Terraform", "Vercel", "Cloudflare", "GitHub Actions"] },
+    { "title": "Data & Storage", "items": ["MySQL", "PostgreSQL", "Redis", "BigQuery", "Elasticsearch", "Supabase", "Firebase", "SQLite"] },
+    { "title": "AI Development Tools", "items": ["Codex", "Claude Code", "Cursor", "GitHub Copilot", "Gemini CLI"] },
+    { "title": "AI Engineering", "items": ["MCP", "AI Agents", "RAG", "AI Workflow Automation", "AI-driven Development"] },
+    { "title": "Focus Areas", "items": ["Backend", "Frontend", "Full-stack", "iOS / Mobile", "Infrastructure", "AI & Automation", "Product Development", "Technical Leadership"] }
+  ]
+}
