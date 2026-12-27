@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 240 96" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
-<title id="title">Midnight Cat</title><desc id="desc">A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the evening rain.</desc>
+<title id="title">Sleeping Cat</title><desc id="desc">A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the evening rain.</desc>
 <style>
 .rain { animation: rain 1.1s steps(24,end) infinite; }
 @keyframes rain { from { transform:translate(0,-28px) } to { transform:translate(-7px,45px) } }

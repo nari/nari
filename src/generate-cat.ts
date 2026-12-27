@@ -156,10 +156,10 @@ const css = `
 @keyframes steam { 0% { transform:translateY(0);opacity:0 } 25% { opacity:.8 } 100% { transform:translateY(-5px);opacity:0 } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 `;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">\n<title id="title">Midnight Cat</title><desc id="desc">A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.</desc>\n<style>${css}</style>\n${shapes.join('\n')}\n</svg>\n`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">\n<title id="title">Sleeping Cat</title><desc id="desc">A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.</desc>\n<style>${css}</style>\n${shapes.join('\n')}\n</svg>\n`;
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../assets');
 mkdirSync(out,{recursive:true});
-writeFileSync(resolve(out,'midnight-cat.svg'),svg);
+writeFileSync(resolve(out,'cat.svg'),svg);
 // The standalone preview embeds the same SVG as an image, just like a GitHub README.
 const preview = `<!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight Cat — Animated SVG</title>

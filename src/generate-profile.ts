@@ -42,7 +42,7 @@ if(cfg.stack.length){
 }
 const parts:Array<{file:string,alt:string,url?:string}>=[
  {file:'header.svg',alt:cfg.name+' (@'+cfg.handle+') — '+cfg.headline},
- {file:'midnight-cat.svg',alt:'An animated rainy night with a sleeping gray-and-white cat'},
+ {file:'cat.svg',alt:'An animated rainy night with a sleeping gray-and-white cat'},
  {file:'about.svg',alt:cfg.role+' — '+cfg.about.join(' ')},
  ...(cfg.stack.length?[{file:'stack.svg',alt:'Tech stack — '+stackAlt}]:[])
 ];

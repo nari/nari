@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const files=['header.svg','midnight-cat.svg','activity.svg','about.svg','stack.svg'];
+const files=['header.svg','cat.svg','activity.svg','about.svg','stack.svg'];
 const themes=['morning','evening','night'] as const;
 type Theme=typeof themes[number];
 function jstTheme(date=new Date()):Theme{
@@ -27,13 +27,13 @@ const city={
 const orb=(x:number,y:number,size:number,fill:string)=>`<g id="sky-orb"><rect x="${x+size*.25}" y="${y}" width="${size*.5}" height="${size}" fill="${fill}"/><rect x="${x}" y="${y+size*.25}" width="${size}" height="${size*.5}" fill="${fill}"/><rect x="${x+size*.125}" y="${y+size*.125}" width="${size*.75}" height="${size*.75}" fill="${fill}"/></g>`;
 function convert(svg:string,file:string,theme:Theme){
  if(theme==='night')return svg;
- const palette=file==='midnight-cat.svg'?cat[theme]:file==='activity.svg'?city[theme]:base[theme];
+ const palette=file==='cat.svg'?cat[theme]:file==='activity.svg'?city[theme]:base[theme];
  let out=svg.replace(/#[0-9a-f]{6}\b/gi,m=>(palette as Record<string,string>)[m.toLowerCase()]??m);
- if(file==='midnight-cat.svg'||file==='activity.svg'){
+ if(file==='cat.svg'||file==='activity.svg'){
    out=out.replace(/<g class="sky-stars">[\s\S]*?<\/g>/,'');
-   const sun=file==='midnight-cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
+   const sun=file==='cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
    out=out.replace(/<g id="sky-orb">[\s\S]*?<\/g>/,sun);
-   if(file==='midnight-cat.svg')out=out.replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme} rain.`);
+   if(file==='cat.svg')out=out.replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme} rain.`);
  }
  if(file==='header.svg')out=out.replace('MIDNIGHT',theme==='morning'?'MORNING':'EVENING');
  return out;

@@ -1,6 +1,6 @@
 <img src="./assets/themes/night/header.svg" width="100%" alt="Narimasa Iwabuchi (@nari) — A little code, a little quiet.">
 
-<img src="./assets/themes/night/midnight-cat.svg" width="100%" alt="An animated rainy city with a sleeping gray-and-white cat">
+<img src="./assets/themes/night/cat.svg" width="100%" alt="An animated rainy city with a sleeping gray-and-white cat">
 
 <img src="./assets/themes/night/activity.svg" width="100%" alt="Contribution City: 18408 contributions across 365 days (2025-12-28 to 2026-12-27); 323 active days; peak day 213. Weekly totals are building heights; daily counts are calendar colors.">
 
