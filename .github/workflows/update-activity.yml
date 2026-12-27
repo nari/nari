@@ -2,8 +2,9 @@ name: Refresh contribution city and time of day
 on:
   workflow_dispatch:
   schedule:
-    # 06:00, 16:00 and 19:00 Japan standard time
-    - cron: '0 7,10,21 * * *'
+    # After 06:00, 16:00 and 19:00 Japan standard time. GitHub may delay or drop scheduled
+    # runs, mostly at the top of the hour, so avoid minute 0 and try twice.
+    - cron: '7,37 7,10,21 * * *'
 permissions:
   contents: write
 concurrency:
