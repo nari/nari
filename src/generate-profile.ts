@@ -30,7 +30,7 @@ if(cfg.stack.length){
   stack+=txt(48,y,c.title,21,muted,600);y+=16;
   let x=48;
   for(const s of c.items){
-   // SVGでは文字幅を測れないため、1文字12.5pxの概算で幅を決めて折り返す
+   // SVG cannot measure text, so estimate 12.5px per character to size and wrap chips.
    const w=Math.ceil(s.length*12.5)+34;
    if(x+w>1152){x=48;y+=52}
    stack+=rect(x,y,w,42,panel)+rect(x,y,3,42,cyan)+txt(x+17,y+28,s,22,pale,500);

@@ -44,7 +44,7 @@ for(const theme of themes){
 }
 const readme=readFileSync(resolve(root,'README.md'),'utf8').replace(/\.\/assets\/(?:themes\/(?:morning|evening|night)\/)?([\w-]+\.svg)/g,'./assets/themes/'+current+'/$1').replace('An animated rainy night with a sleeping gray-and-white cat','An animated rainy city with a sleeping gray-and-white cat');
 writeFileSync(resolve(root,'README.md'),readme);
-// プレビューはREADMEと同じ内容をそのまま表示する
+// The preview shows exactly what README.md shows.
 const html=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight profile</title><style>body{margin:0;padding:24px 16px;background:#0d1117}main{width:min(860px,100%);margin:auto;display:grid;gap:8px}img{width:100%;display:block}</style><main>${readme}</main></html>`;
 writeFileSync(resolve(root,'preview.html'),html);
 console.log('Generated 3 themes; current JST theme:',current);
