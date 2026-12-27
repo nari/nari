@@ -9,8 +9,8 @@ const esc=(s:string)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const bg='#0c1d2c', panel='#102638', edge='#22485d', cyan='#78d5dc', pale='#d5e0de', muted='#85a6b7', dim='#315769';
 const rect=(x:number,y:number,w:number,h:number,fill:string)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
 const txt=(x:number,y:number,v:string,size:number,fill:string,weight=400,mono=false)=>`<text x="${x}" y="${y}" font-family="${mono?'monospace':'system-ui, sans-serif'}" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(v)}</text>`;
-function svg(h:number,title:string,body:string){
- return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${h}" viewBox="0 0 1200 ${h}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title>${rect(0,0,1200,h,bg)}${rect(0,0,1200,3,edge)}${rect(0,h-3,1200,3,edge)}${body}</svg>\n`;
+function svg(h:number,title:string,body:string,w=1200){
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title>${rect(0,0,w,h,bg)}${rect(0,0,w,3,edge)}${rect(0,h-3,w,3,edge)}${body}</svg>\n`;
 }
 function save(name:string,s:string){writeFileSync(resolve(out,name),s)}
 let header=rect(48,40,3,24,cyan)+txt(64,59,'HELLO, I’M',22,muted,600,true);
@@ -19,26 +19,43 @@ header+=rect(934,45,216,178,panel)+rect(934,45,216,3,edge)+rect(958,72,10,10,cya
 header+=txt(959,127,'>_ ',54,cyan,500,true)+rect(960,153,98,6,dim)+rect(960,170,140,6,dim)+rect(960,187,65,6,dim);
 header+=`<rect x="1043" y="107" width="17" height="6" fill="${cyan}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
 save('header.svg',svg(264,cfg.name+' (@'+cfg.handle+')',header));
+// Mobile panels are laid out on a 480px canvas, so text stays readable on a phone.
+const MW=480, MX=24;
+const cursor=(x:number,y:number)=>`<rect x="${x}" y="${y}" width="14" height="5" fill="${cyan}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
+let headerM=rect(MX,36,4,24,cyan)+txt(40,56,'HELLO, I’M',22,muted,600,true)+txt(MX,132,cfg.handle,76,pale,700)+txt(MX,176,cfg.name,26,cyan,500,true)+txt(MX,222,cfg.headline,26,muted);
+headerM+=rect(322,36,134,100,panel)+rect(322,36,134,3,edge)+rect(336,54,9,9,cyan)+txt(352,64,'MIDNIGHT',16,muted,400,true)+txt(336,104,'>_',38,cyan,500,true)+cursor(392,92)+rect(336,118,90,5,dim);
+save('header-mobile.svg',svg(250,cfg.name+' (@'+cfg.handle+')',headerM,MW));
 let about=rect(48,40,4,24,cyan)+txt(64,60,'ABOUT ME',22,cyan,600,true)+txt(48,115,cfg.role,36,pale,650);
 cfg.about.forEach((s:string,i:number)=>about+=txt(49,161+i*36,s,25,muted));
 save('about.svg',svg(Math.max(228,190+cfg.about.length*36),'About me',about));
+function wrap(s:string,max:number){
+ const lines=[''];
+ for(const word of s.split(' ')){const last=lines.at(-1)!;if(last&&(last+' '+word).length>max)lines.push(word);else lines[lines.length-1]=last?last+' '+word:word}
+ return lines;
+}
+let aboutM=rect(MX,36,4,24,cyan)+txt(40,56,'ABOUT ME',22,cyan,600,true), ay=106;
+for(const line of cfg.role.split(' · ')){aboutM+=txt(MX,ay,line,34,pale,650);ay+=42}
+for(const paragraph of cfg.about){ay+=10;for(const line of wrap(paragraph,34)){aboutM+=txt(MX,ay,line,24,muted);ay+=32}}
+save('about-mobile.svg',svg(ay+4,'About me',aboutM,MW));
 type Category={title:string,items:string[]};
 const stackAlt=cfg.stack.map((c:Category)=>c.title+': '+c.items.join(', ')).join('; ');
 if(cfg.stack.length){
- let stack=rect(48,40,4,24,cyan)+txt(64,60,'TECH STACK',22,cyan,600,true), y=108;
+ for(const [file,left,width] of [['stack.svg',48,1200],['stack-mobile.svg',MX,MW]] as const){
+ let stack=rect(left,40,4,24,cyan)+txt(left+16,60,'TECH STACK',22,cyan,600,true), y=108;
  for(const c of cfg.stack as Category[]){
-  stack+=txt(48,y,c.title,21,muted,600);y+=16;
-  let x=48;
+  stack+=txt(left,y,c.title,21,muted,600);y+=16;
+  let x=left;
   for(const s of c.items){
    // SVG cannot measure text, so estimate 12.5px per character to size and wrap chips.
    const w=Math.ceil(s.length*12.5)+34;
-   if(x+w>1152){x=48;y+=52}
+   if(x+w>width-left){x=left;y+=52}
    stack+=rect(x,y,w,42,panel)+rect(x,y,3,42,cyan)+txt(x+17,y+28,s,22,pale,500);
    x+=w+10;
   }
   y+=82;
  }
- save('stack.svg',svg(y-8,'Tech stack',stack));
+ save(file,svg(y-8,'Tech stack',stack,width));
+ }
 }
 const parts:Array<{file:string,alt:string,url?:string}>=[
  {file:'header.svg',alt:cfg.name+' (@'+cfg.handle+') — '+cfg.headline},
@@ -48,6 +65,6 @@ const parts:Array<{file:string,alt:string,url?:string}>=[
 ];
 const activity=JSON.parse(readFileSync(resolve(root,'data/activity-summary.json'),'utf8'));
 parts.splice(2,0,{file:'activity.svg',alt:`Contribution City: ${activity.sum} contributions across ${activity.days} days (${activity.start} to ${activity.end}); ${activity.active} active days; peak day ${activity.peak}. Weekly totals are building heights; daily counts are calendar colors.`});
-const md=parts.map(p=>{const img=`<img src="./assets/${p.file}" width="100%" alt="${esc(p.alt)}">`;return p.url?`<a href="${esc(p.url)}">${img}</a>`:img}).join('\n\n');
+const md=parts.map(p=>{const img=`<picture><source media="(max-width: 600px)" srcset="./assets/${p.file.replace('.svg','-mobile.svg')}"><img src="./assets/${p.file}" width="100%" alt="${esc(p.alt)}"></picture>`;return p.url?`<a href="${esc(p.url)}">${img}</a>`:img}).join('\n\n');
 writeFileSync(resolve(root,'README.md'),md+'\n');
 console.log(parts.map(p=>p.file).join(', '));

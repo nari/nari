@@ -33,15 +33,16 @@ add('</g><g id="sky-orb">');
 rect(1060,179,18,4,'#80b5c2');rect(1056,183,26,14,'#80b5c2');rect(1060,197,18,4,'#80b5c2');rect(1070,177,12,14,'#0a1a2c');add('</g>');
 for(let x=50;x<1150;){const w=14+Math.floor(rand()*24),h=18+Math.floor(rand()*44);rect(x,base-h,Math.min(w,1152-x),h,'#123249');x+=w+4}
 // Each foreground building is one calendar week. Heights are linearly scaled to the busiest week.
-weeks.forEach((w,i)=>{
- const x=X+i*step, width=step-4, h=w.sum===0?3:Math.max(5,Math.round(w.sum/weekMax*168)), y=base-h;
+function drawBuildings(X:number,step:number,gap:number,inset:number,base:number,maxH:number){weeks.forEach((w,i)=>{
+ const x=X+i*step, width=step-gap, h=w.sum===0?3:Math.max(5,Math.round(w.sum/weekMax*maxH)), y=base-h;
  const fill=w.sum===0?'#1b3344':'#183d53';
  add(`<g><title>Week of ${dateAt(i*7-offset).toISOString().slice(0,10)}: ${w.sum} contributions</title>`);
- rect(x,y,width,h,fill);rect(x,y,3,h,'#326579');rect(x,y,width,2,w.sum?'#6bc1cd':'#24465a');
- if(h>18){let row=0;for(let yy=y+8;yy+3<base-1;yy+=10){let n=w.counts[row%w.counts.length]??0;rect(x+5,yy,Math.max(2,width-8),3,color(n),n>=100&&row%5===0?`class="glint" style="animation-delay:-${(i*.37%7).toFixed(2)}s"`:'');row++}}
+ rect(x,y,width,h,fill);rect(x,y,Math.min(3,inset),h,'#326579');rect(x,y,width,2,w.sum?'#6bc1cd':'#24465a');
+ if(h>18){let row=0;for(let yy=y+8;yy+3<base-1;yy+=10){let n=w.counts[row%w.counts.length]??0;rect(x+inset,yy,Math.max(2,width-inset-(inset>3?3:1)),3,color(n),n>=100&&row%5===0?`class="glint" style="animation-delay:-${(i*.37%7).toFixed(2)}s"`:'');row++}}
  if(h>135){rect(x+width/2-1,y-9,2,9,'#407b8e');rect(x+width/2-1,y-10,2,2,'#a2e8e5','class="glint"')}
  add('</g>');
-});
+})}
+drawBuildings(X,step,4,5,base,168);
 rect(48,base,1104,3,'#4b8c9c');rect(48,base+3,1104,10,'#0a1828');
 for(let i=0;i<weeks.length;i++){let w=weeks[i],x=X+i*step;if(w.sum>0){rect(x,base+5,step-4,2,color(Math.round(w.sum/7)),'opacity=".55"');}}
 txt(48,398,'One building = one week · height = weekly contribution total',19,'#85a6b7');txt(1150,398,'Peak week: '+fmt(weekMax),19,'#85a6b7',500,'end');
@@ -58,7 +59,29 @@ txt(48,617,'Daily contributions',18,'#85a6b7');
 const legend=['0','1–24','25–49','50–99','100+'];
 legend.forEach((label,i)=>{let x=270+i*153;rect(x,603,20,16,colors[i]);txt(x+27,617,label,16,'#d5e0de')});
 txt(1150,638,'GitHub public calendar',13,'#85a6b7',400,'end');
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="t d"><title id="t">Contribution City</title><desc id="d">${sum} contributions across ${counts.length} days, ${active} active days, busiest day ${peak}. Weekly totals drive building heights, and daily counts drive calendar colors.</desc><style>.glint{animation:glint 7s steps(1,end) infinite}@keyframes glint{0%,85%,100%{opacity:1}86%,91%{opacity:.55}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${shapes.join('')}</svg>\n`;
-writeFileSync(resolve(root,'assets/activity.svg'),svg);
+const render=(w:number,h:number)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d"><title id="t">Contribution City</title><desc id="d">${sum} contributions across ${counts.length} days, ${active} active days, busiest day ${peak}. Weekly totals drive building heights, and daily counts drive calendar colors.</desc><style>.glint{animation:glint 7s steps(1,end) infinite}@keyframes glint{0%,85%,100%{opacity:1}86%,91%{opacity:.55}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${shapes.join('')}</svg>\n`;
+writeFileSync(resolve(root,'assets/activity.svg'),render(1200,650));
+// Mobile: a 480px canvas with stacked metrics and the calendar split into two half-year rows.
+shapes.length=0;
+const MH=808, MB=430, half=Math.ceil(weeks.length/2), cell=432/half;
+rect(0,0,480,MH,'#0c1d2c');rect(0,0,480,3,'#22485d');rect(0,MH-3,480,3,'#22485d');
+rect(24,36,4,24,'#78d5dc');txt(40,57,'CONTRIBUTION CITY',24,'#78d5dc',700);
+([[24,122,fmt(sum),'CONTRIBUTIONS',58],[24,200,fmt(active)+' / '+counts.length,'ACTIVE DAYS',36],[270,200,fmt(peak),'BUSIEST DAY',36]] as const).forEach(([x,y,v,label,size])=>{txt(x,y,v,size,'#d5e0de',700);txt(x,y+26,label,18,'#85a6b7',600)});
+rect(24,250,432,180,'#0b2235');rect(24,250,432,50,'#0a1a2c');rect(24,300,432,45,'#0d283c');
+add('<g class="sky-stars">');
+for(let i=0;i<30;i++)rect(26+Math.floor(rand()*426),254+Math.floor(rand()*70),2,2,'#50798a','opacity=".38"');
+add('</g><g id="sky-orb">');
+rect(56,266,18,4,'#80b5c2');rect(52,270,26,14,'#80b5c2');rect(56,284,18,4,'#80b5c2');rect(66,264,12,14,'#0a1a2c');add('</g>');
+drawBuildings(25,430/weeks.length,2,2,MB,150);
+rect(24,MB,432,3,'#4b8c9c');rect(24,MB+3,432,8,'#0a1828');
+txt(24,468,'One building = one week',18,'#85a6b7');txt(456,468,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
+let labeled=-1;
+counts.forEach((n,i)=>{
+ const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?656:516;
+ if(d.getUTCDate()<=7&&d.getUTCMonth()!==labeled){txt(x,top-9,d.toLocaleString('en-US',{month:'short',timeZone:'UTC'}),17,'#85a6b7');labeled=d.getUTCMonth()}
+ rect(x,top+d.getUTCDay()*15,cell-3,12,color(n));
+});
+legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,774,16,14,colors[i]);txt(x+22,787,label,17,'#d5e0de')});
+writeFileSync(resolve(root,'assets/activity-mobile.svg'),render(480,MH));
 writeFileSync(resolve(root,'data/activity-summary.json'),JSON.stringify({start:data.start,end:data.end,sum,active,peak,peakDay,weekMax,days:counts.length})+'\n');
 console.log({sum,active,peak,peakDay,weekMax,days:counts.length});

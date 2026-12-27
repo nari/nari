@@ -160,6 +160,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" v
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../assets');
 mkdirSync(out,{recursive:true});
 writeFileSync(resolve(out,'cat.svg'),svg);
+// Phones get the same scene cropped to the laptop, cat and window.
+writeFileSync(resolve(out,'cat-mobile.svg'),svg.replace(`width="1200" height="480" viewBox="0 0 ${W} ${H}"`,`width="480" height="320" viewBox="68 0 144 ${H}"`));
 // The standalone preview embeds the same SVG as an image, just like a GitHub README.
 const preview = `<!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight Cat — Animated SVG</title>

@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const files=['header.svg','cat.svg','activity.svg','about.svg','stack.svg'];
+const files=['header','cat','activity','about','stack'].flatMap(f=>[f+'.svg',f+'-mobile.svg']);
 const themes=['morning','evening','night'] as const;
 type Theme=typeof themes[number];
 function jstTheme(date=new Date()):Theme{
@@ -25,13 +25,14 @@ const city={
  evening:{...base.evening,'#0b2235':'#d39388','#0a1a2c':'#694968','#0d283c':'#a76a7b','#123249':'#785367','#183d53':'#603f53','#326579':'#a87578','#6bc1cd':'#e8b38e','#172f43':'#493644','#24516a':'#795469','#2e8194':'#b77882','#51bac5':'#eba98b','#a2e8e5':'#ffe2ad','#4b8c9c':'#d59e83','#0a1828':'#493345'}
 };
 const orb=(x:number,y:number,size:number,fill:string)=>`<g id="sky-orb"><rect x="${x+size*.25}" y="${y}" width="${size*.5}" height="${size}" fill="${fill}"/><rect x="${x}" y="${y+size*.25}" width="${size}" height="${size*.5}" fill="${fill}"/><rect x="${x+size*.125}" y="${y+size*.125}" width="${size*.75}" height="${size*.75}" fill="${fill}"/></g>`;
-function convert(svg:string,file:string,theme:Theme){
+function convert(svg:string,name:string,theme:Theme){
+ const mobile=name.endsWith('-mobile.svg'), file=name.replace('-mobile','');
  if(theme==='night')return svg;
  const palette=file==='cat.svg'?cat[theme]:file==='activity.svg'?city[theme]:base[theme];
  let out=svg.replace(/#[0-9a-f]{6}\b/gi,m=>(palette as Record<string,string>)[m.toLowerCase()]??m);
  if(file==='cat.svg'||file==='activity.svg'){
    out=out.replace(/<g class="sky-stars">[\s\S]*?<\/g>/,'');
-   const sun=file==='cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
+   const sun=file==='cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):mobile?(theme==='morning'?orb(48,262,32,'#f6edbd'):orb(110,300,48,'#ffd49a')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
    out=out.replace(/<g id="sky-orb">[\s\S]*?<\/g>/,sun);
    if(file==='cat.svg')out=out.replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme} rain.`);
  }
