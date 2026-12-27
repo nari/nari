@@ -1,3 +1,4 @@
+import {aboutTerminal} from './extra-panels.ts';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,24 +21,13 @@ header+=txt(959,127,'>_ ',54,cyan,500,true)+rect(960,153,98,6,dim)+rect(960,170,
 header+=`<rect x="1043" y="107" width="17" height="6" fill="${cyan}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
 save('header.svg',svg(264,cfg.name+' (@'+cfg.handle+')',header));
 // Mobile panels use a 480px canvas shown about 320px wide on a phone, so 1.5 units = 1px.
-// Sizes follow GitHub's own mobile type scale: name 24px, heading 16px, body 14px, label 12px.
-const MW=480, MX=24, F={name:36,heading:24,body:21,label:18};
+// Sizes follow GitHub's own mobile type scale: name 24px, body 14px, label 12px.
+const MW=480, MX=24, F={name:36,body:21,label:18};
 const cursor=(x:number,y:number)=>`<rect x="${x}" y="${y}" width="14" height="5" fill="${cyan}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
 let headerM=rect(MX,36,4,20,cyan)+txt(38,52,'HELLO, I’M',F.label,muted,600,true)+txt(MX,100,cfg.handle,F.name,pale,700)+txt(MX,134,cfg.name,F.body,cyan,500,true)+txt(MX,172,cfg.headline,F.body,muted);
 headerM+=rect(322,36,134,100,panel)+rect(322,36,134,3,edge)+rect(336,54,9,9,cyan)+txt(352,64,'MIDNIGHT',16,muted,400,true)+txt(336,104,'>_',38,cyan,500,true)+cursor(392,92)+rect(336,118,90,5,dim);
 save('header-mobile.svg',svg(198,cfg.name+' (@'+cfg.handle+')',headerM,MW));
-let about=rect(48,40,4,24,cyan)+txt(64,60,'ABOUT ME',22,cyan,600,true)+txt(48,115,cfg.role,36,pale,650);
-cfg.about.forEach((s:string,i:number)=>about+=txt(49,161+i*36,s,25,muted));
-save('about.svg',svg(Math.max(228,190+cfg.about.length*36),'About me',about));
-function wrap(s:string,max:number){
- const lines=[''];
- for(const word of s.split(' ')){const last=lines.at(-1)!;if(last&&(last+' '+word).length>max)lines.push(word);else lines[lines.length-1]=last?last+' '+word:word}
- return lines;
-}
-let aboutM=rect(MX,36,4,20,cyan)+txt(38,52,'ABOUT ME',F.label,cyan,600,true), ay=94;
-for(const line of cfg.role.split(' · ')){aboutM+=txt(MX,ay,line,F.heading,pale,650);ay+=32}
-for(const paragraph of cfg.about){ay+=10;for(const line of wrap(paragraph,40)){aboutM+=txt(MX,ay,line,F.body,muted);ay+=30}}
-save('about-mobile.svg',svg(ay+4,'About me',aboutM,MW));
+save('about.svg',aboutTerminal(cfg.role,cfg.about,false));save('about-mobile.svg',aboutTerminal(cfg.role,cfg.about,true));
 type Badge={name:string,color:string,logo?:string};
 type Category={title:string,items:Badge[]};
 // The tech stack uses Shields.io badges instead of an SVG panel, so it wraps naturally on any screen.
@@ -52,7 +42,7 @@ const parts:Array<{file:string,alt:string,url?:string}>=[
  {file:'about.svg',alt:cfg.role+' — '+cfg.about.join(' ')}
 ];
 const activity=JSON.parse(readFileSync(resolve(root,'data/activity-summary.json'),'utf8'));
-parts.splice(2,0,{file:'activity.svg',alt:`Contribution City: ${activity.sum} contributions across ${activity.days} days (${activity.start} to ${activity.end}); ${activity.active} active days; peak day ${activity.peak}. Weekly totals are building heights; daily counts are calendar colors.`});
+parts.splice(2,0,{file:'activity.svg',alt:`Contribution City: ${activity.sum} contributions across ${activity.days} days (${activity.start} to ${activity.end}); ${activity.active} active days; peak day ${activity.peak}. Weekly totals determine building heights; each train car represents one week, each window one day.`});
 // A small pixel-paw trail closes the profile. Paw stamps appear in sequence and fade.
 function makeFooter(w:number,h:number){
  const count=w===480?8:17, scale=w===480?1.25:1.5, spacing=(w-64)/(count-1);

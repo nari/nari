@@ -20,7 +20,7 @@ const txt=(x:number,y:number,t:string,s:number,c:string,weight=400,anchor='start
 const colors=['#172f43','#24516a','#2e8194','#51bac5','#a2e8e5'];
 const color=(n:number)=>colors[n===0?0:n<25?1:n<50?2:n<100?3:4];
 const X=111, step=1037/weeks.length, base=363;
-rect(0,0,1200,684,'#0c1d2c');rect(0,0,1200,3,'#22485d');rect(0,681,1200,3,'#22485d');
+rect(0,0,1200,692,'#0c1d2c');rect(0,0,1200,3,'#22485d');rect(0,689,1200,3,'#22485d');
 rect(48,35,4,24,'#78d5dc');txt(64,55,'CONTRIBUTION CITY',24,'#78d5dc',700);
 const metrics=[[48,fmt(sum),'CONTRIBUTIONS'],[450,fmt(active)+' / '+counts.length,'ACTIVE DAYS'],[858,fmt(peak),'BUSIEST DAY']];
 metrics.forEach(([x,v,label])=>{txt(Number(x),116,String(v),43,'#d5e0de',700);txt(Number(x),141,String(label),17,'#85a6b7',600)});
@@ -52,24 +52,29 @@ function drawRail(x:number,y:number,w:number,mobile:boolean){
  rect(x,y+23,w,2,'#326579');rect(x,y+28,w,2,'#4b8c9c');
  for(let xx=x+3;xx<x+w-5;xx+=14)rect(xx,y+25,6,3,'#183d53');
  add(`<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="30"/></clipPath></defs>`);
- const carW=mobile?37:54, carGap=3, trainW=3*carW+2*carGap;
+ const carW=mobile?43:58, carGap=4, trainW=weeks.length*(carW+carGap)-carGap;
  const center=Math.round(x+(w-trainW)/2), start=x-trainW-4, end=x+w+4;
- add(`<g clip-path="url(#${id})"><g class="commuter-train" transform="translate(${center} ${y+2})" style="--start:${start}px;--end:${end}px;--track-y:${y+2}px;--duration:${mobile?16:22}s">`);
- for(let car=0;car<3;car++){
-  const cx=car*(carW+carGap);
-  // Angular commuter-car silhouette, wheel bogies and a bright belt stripe.
+ const duration=Math.ceil((end-start)/(mobile?28:40))+3;
+ add(`<g clip-path="url(#${id})"><g class="commuter-train" transform="translate(${center} ${y+2})" style="--start:${start}px;--end:${end}px;--track-y:${y+2}px;--duration:${duration}s">`);
+ for(let car=0;car<weeks.length;car++){
+  const cx=car*(carW+carGap), week=weeks[car], date=dateAt(car*7-offset).toISOString().slice(0,10);
+  add(`<g><title>Week of ${date}: ${week.sum} contributions</title>`);
   rect(cx+2,1,carW-4,2,'#326579');rect(cx,3,carW,16,'#183d53');
   rect(cx+1,4,carW-2,2,'#6bc1cd');rect(cx+1,14,carW-2,2,'#51bac5');
-  for(let wx=cx+4;wx<cx+carW-4;wx+=9)rect(wx,7,6,5,'#a2e8e5');
-  rect(cx+Math.floor(carW/2)-1,6,3,9,'#24516a');
+  const pitch=(carW-8)/7;
+  for(let j=0;j<7;j++){
+   const day=car*7-offset+j, n=counts[day];
+   rect(cx+4+j*pitch,7,pitch-1,5,n===undefined?'#0a1828':color(n));
+  }
   rect(cx+5,18,7,3,'#0a1828');rect(cx+carW-12,18,7,3,'#0a1828');
-  if(car<2)rect(cx+carW,12,carGap,3,'#326579');
-  if(car===2)rect(cx+carW-2,10,2,3,'#d5e0de');
+  if(car<weeks.length-1)rect(cx+carW,12,carGap,3,'#326579');
+  if(car===weeks.length-1)rect(cx+carW-2,10,2,3,'#d5e0de');
+  add('</g>');
  }
  add('</g></g>');
 }
 drawRail(48,376,1104,false);
-txt(48,432,'One building = one week · height = weekly contribution total',19,'#85a6b7');txt(1150,432,'Peak week: '+fmt(weekMax),19,'#85a6b7',500,'end');
+txt(48,432,'One building / car = one week · train windows = daily counts',19,'#85a6b7');txt(1150,432,'Peak week: '+fmt(weekMax),19,'#85a6b7',500,'end');
 // Familiar calendar grid: exact day-level values and month labels, not decorative data.
 const y0=482, cellW=step-3, cellH=15, dy=19;
 ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((d,i)=>txt(48,y0+i*dy+12,d,16,'#85a6b7'));
@@ -83,11 +88,11 @@ txt(48,651,'Daily contributions',18,'#85a6b7');
 const legend=['0','1–24','25–49','50–99','100+'];
 legend.forEach((label,i)=>{let x=270+i*153;rect(x,637,20,16,colors[i]);txt(x+27,651,label,16,'#d5e0de')});
 txt(1150,672,'GitHub public calendar',13,'#85a6b7',400,'end');
-const render=(w:number,h:number)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d"><title id="t">Contribution City</title><desc id="d">${sum} contributions across ${counts.length} days, ${active} active days, busiest day ${peak}. Weekly totals drive building heights, and daily counts drive calendar colors.</desc><style>.glint{animation:glint 7s steps(1,end) infinite}@keyframes glint{0%,85%,100%{opacity:1}86%,91%{opacity:.55}}.commuter-train{animation:train-run var(--duration) linear infinite;animation-delay:-6s}@keyframes train-run{0%{transform:translate(var(--start),var(--track-y))}75%,100%{transform:translate(var(--end),var(--track-y))}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${shapes.join('')}</svg>\n`;
-writeFileSync(resolve(root,'assets/activity.svg'),render(1200,684));
+const render=(w:number,h:number)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d"><title id="t">Contribution City</title><desc id="d">${sum} contributions across ${counts.length} days, ${active} active days, busiest day ${peak}. Weekly totals drive building heights. Each train car is one week and each window one day. Daily counts drive calendar colors.</desc><style>.glint{animation:glint 7s steps(1,end) infinite}@keyframes glint{0%,85%,100%{opacity:1}86%,91%{opacity:.55}}.commuter-train{animation:train-run var(--duration) linear infinite;animation-delay:-32s}@keyframes train-run{0%{transform:translate(var(--start),var(--track-y))}97%,100%{transform:translate(var(--end),var(--track-y))}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${shapes.join('')}</svg>\n`;
+writeFileSync(resolve(root,'assets/activity.svg'),render(1200,692));
 // Mobile: a 480px canvas with stacked metrics and the calendar split into two half-year rows.
 shapes.length=0;
-const MH=742, MB=330, half=Math.ceil(weeks.length/2), cell=432/half;
+const MH=750, MB=330, half=Math.ceil(weeks.length/2), cell=432/half;
 rect(0,0,480,MH,'#0c1d2c');rect(0,0,480,3,'#22485d');rect(0,MH-3,480,3,'#22485d');
 rect(24,36,4,20,'#78d5dc');txt(38,52,'CONTRIBUTION CITY',18,'#78d5dc',700);
 ([[24,fmt(sum),'CONTRIBUTIONS'],[190,fmt(active)+' / '+counts.length,'ACTIVE DAYS'],[342,fmt(peak),'BUSIEST DAY']] as const).forEach(([x,v,label])=>{txt(x,102,v,27,'#d5e0de',700);txt(x,126,label,16,'#85a6b7',600)});
@@ -99,14 +104,15 @@ rect(56,166,18,4,'#80b5c2');rect(52,170,26,14,'#80b5c2');rect(56,184,18,4,'#80b5
 drawBuildings(25,430/weeks.length,2,2,MB,150);
 rect(24,MB,432,3,'#4b8c9c');rect(24,MB+3,432,8,'#0a1828');
 drawRail(24,341,432,true);
-txt(24,402,'One building = one week',18,'#85a6b7');txt(456,402,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
+txt(24,402,'Car / building = week',18,'#85a6b7');txt(456,402,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
 let labeled=-1;
 counts.forEach((n,i)=>{
- const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?590:450;
+ const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?598:458;
  if(d.getUTCDate()<=7&&d.getUTCMonth()!==labeled){txt(Math.min(x,428),top-9,d.toLocaleString('en-US',{month:'short',timeZone:'UTC'}),17,'#85a6b7');labeled=d.getUTCMonth()}
  rect(x,top+d.getUTCDay()*15,cell-3,12,color(n));
 });
-legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,708,16,14,colors[i]);txt(x+22,721,label,17,'#d5e0de')});
+legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,716,16,14,colors[i]);txt(x+22,729,label,17,'#d5e0de')});
+txt(24,421,'Windows = daily activity',15,'#85a6b7');
 writeFileSync(resolve(root,'assets/activity-mobile.svg'),render(480,MH));
 writeFileSync(resolve(root,'data/activity-summary.json'),JSON.stringify({start:data.start,end:data.end,sum,active,peak,peakDay,weekMax,days:counts.length})+'\n');
 console.log({sum,active,peak,peakDay,weekMax,days:counts.length});
