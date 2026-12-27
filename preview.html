@@ -18,7 +18,7 @@
 <img src="https://img.shields.io/badge/SQL-4A6785?style=flat-square" alt="SQL"></p>
 
 <p><strong>Frontend</strong><br>
-<img src="https://img.shields.io/badge/Next.js-24292F?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js">
+<img src="https://img.shields.io/badge/Next.js-57606A?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js">
 <img src="https://img.shields.io/badge/React-087EA4?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React">
 <img src="https://img.shields.io/badge/Vue.js-35946A?style=flat-square&amp;logo=vuedotjs&amp;logoColor=white" alt="Vue.js">
 <img src="https://img.shields.io/badge/Nuxt-00875A?style=flat-square&amp;logo=nuxt&amp;logoColor=white" alt="Nuxt">
@@ -33,7 +33,7 @@
 <img src="https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&amp;logo=googlecloud&amp;logoColor=white" alt="Google Cloud">
 <img src="https://img.shields.io/badge/Docker-1D7ED0?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker">
 <img src="https://img.shields.io/badge/Terraform-844FBA?style=flat-square&amp;logo=terraform&amp;logoColor=white" alt="Terraform">
-<img src="https://img.shields.io/badge/Vercel-24292F?style=flat-square&amp;logo=vercel&amp;logoColor=white" alt="Vercel">
+<img src="https://img.shields.io/badge/Vercel-57606A?style=flat-square&amp;logo=vercel&amp;logoColor=white" alt="Vercel">
 <img src="https://img.shields.io/badge/Cloudflare-D9700F?style=flat-square&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare">
 <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions"></p>
 
@@ -48,9 +48,9 @@
 <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="SQLite"></p>
 
 <p><strong>AI Development</strong><br>
-<img src="https://img.shields.io/badge/Codex-24292F?style=flat-square" alt="Codex">
+<img src="https://img.shields.io/badge/Codex-57606A?style=flat-square" alt="Codex">
 <img src="https://img.shields.io/badge/Claude_Code-C4694B?style=flat-square&amp;logo=claude&amp;logoColor=white" alt="Claude Code">
-<img src="https://img.shields.io/badge/Cursor-24292F?style=flat-square&amp;logo=cursor&amp;logoColor=white" alt="Cursor">
+<img src="https://img.shields.io/badge/Cursor-57606A?style=flat-square&amp;logo=cursor&amp;logoColor=white" alt="Cursor">
 <img src="https://img.shields.io/badge/GitHub_Copilot-6E40C9?style=flat-square&amp;logo=githubcopilot&amp;logoColor=white" alt="GitHub Copilot">
 <img src="https://img.shields.io/badge/Gemini_CLI-3C78D8?style=flat-square&amp;logo=googlegemini&amp;logoColor=white" alt="Gemini CLI"></p>
 

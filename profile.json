@@ -20,7 +20,7 @@
       {"name": "SQL", "color": "4A6785"}
     ] },
     { "title": "Frontend", "items": [
-      {"name": "Next.js", "color": "24292F", "logo": "nextdotjs"},
+      {"name": "Next.js", "color": "57606A", "logo": "nextdotjs"},
       {"name": "React", "color": "087EA4", "logo": "react"},
       {"name": "Vue.js", "color": "35946A", "logo": "vuedotjs"},
       {"name": "Nuxt", "color": "00875A", "logo": "nuxt"},
@@ -35,7 +35,7 @@
       {"name": "Google Cloud", "color": "4285F4", "logo": "googlecloud"},
       {"name": "Docker", "color": "1D7ED0", "logo": "docker"},
       {"name": "Terraform", "color": "844FBA", "logo": "terraform"},
-      {"name": "Vercel", "color": "24292F", "logo": "vercel"},
+      {"name": "Vercel", "color": "57606A", "logo": "vercel"},
       {"name": "Cloudflare", "color": "D9700F", "logo": "cloudflare"},
       {"name": "GitHub Actions", "color": "2088FF", "logo": "githubactions"}
     ] },
@@ -50,9 +50,9 @@
       {"name": "SQLite", "color": "003B57", "logo": "sqlite"}
     ] },
     { "title": "AI Development", "items": [
-      {"name": "Codex", "color": "24292F"},
+      {"name": "Codex", "color": "57606A"},
       {"name": "Claude Code", "color": "C4694B", "logo": "claude"},
-      {"name": "Cursor", "color": "24292F", "logo": "cursor"},
+      {"name": "Cursor", "color": "57606A", "logo": "cursor"},
       {"name": "GitHub Copilot", "color": "6E40C9", "logo": "githubcopilot"},
       {"name": "Gemini CLI", "color": "3C78D8", "logo": "googlegemini"}
     ] },
