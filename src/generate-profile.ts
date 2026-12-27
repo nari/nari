@@ -53,6 +53,18 @@ const parts:Array<{file:string,alt:string,url?:string}>=[
 ];
 const activity=JSON.parse(readFileSync(resolve(root,'data/activity-summary.json'),'utf8'));
 parts.splice(2,0,{file:'activity.svg',alt:`Contribution City: ${activity.sum} contributions across ${activity.days} days (${activity.start} to ${activity.end}); ${activity.active} active days; peak day ${activity.peak}. Weekly totals are building heights; daily counts are calendar colors.`});
+// A small pixel-paw trail closes the profile. Paw stamps appear in sequence and fade.
+function makeFooter(w:number,h:number){
+ const count=w===480?8:17, scale=w===480?1.25:1.5, spacing=(w-64)/(count-1);
+ const prints=Array.from({length:count},(_,i)=>{
+   const x=32+i*spacing,y=h/2+(i%2?8:-8), delay=(i*.48).toFixed(2);
+   return `<g transform="translate(${x} ${y}) rotate(90) scale(${scale})"><g class="paw" style="animation-delay:${delay}s"><path d="M-4 -2 H4 V0 H6 V5 H4 V7 H-4 V5 H-6 V0 H-4 Z" fill="${cyan}"/><rect x="-7" y="-7" width="3" height="4" rx="1" fill="${cyan}"/><rect x="-3" y="-10" width="3" height="5" rx="1" fill="${cyan}"/><rect x="1" y="-10" width="3" height="5" rx="1" fill="${cyan}"/><rect x="5" y="-7" width="3" height="4" rx="1" fill="${cyan}"/></g></g>`;
+ }).join('');
+ const cycle=(count*.48+3).toFixed(2);
+ const css=`<style>.paw{opacity:.32;animation:paw-step ${cycle}s linear infinite;animation-fill-mode:backwards}@keyframes paw-step{0%{opacity:0}2%{opacity:.9}22%{opacity:.65}53%{opacity:0}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.paw{animation:none;opacity:.45}}</style>`;
+ return svg(h,'A quiet trail of animated cat pawprints',css+prints,w);
+}
+save('footer.svg',makeFooter(1200,85));save('footer-mobile.svg',makeFooter(480,78));
 const md=parts.map(p=>{const img=`<picture><source media="(max-width: 600px)" srcset="./assets/${p.file.replace('.svg','-mobile.svg')}"><img src="./assets/${p.file}" width="100%" alt="${esc(p.alt)}"></picture>`;return p.url?`<a href="${esc(p.url)}">${img}</a>`:img}).join('\n\n');
-writeFileSync(resolve(root,'README.md'),md+stack+'\n');
+writeFileSync(resolve(root,'README.md'),md+stack+'\n\n<picture><source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg"><img src="./assets/footer.svg" width="100%" alt="Animated cat pawprints"></picture>\n');
 console.log(parts.map(p=>p.file).join(', '));

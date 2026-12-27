@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const files=['header','cat','activity','about'].flatMap(f=>[f+'.svg',f+'-mobile.svg']);
+const files=['header','cat','activity','about','footer'].flatMap(f=>[f+'.svg',f+'-mobile.svg']);
 const themes=['morning','evening','night'] as const;
 type Theme=typeof themes[number];
 function jstTheme(date=new Date()):Theme{
