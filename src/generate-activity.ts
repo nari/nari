@@ -63,25 +63,25 @@ const render=(w:number,h:number)=>`<svg xmlns="http://www.w3.org/2000/svg" width
 writeFileSync(resolve(root,'assets/activity.svg'),render(1200,650));
 // Mobile: a 480px canvas with stacked metrics and the calendar split into two half-year rows.
 shapes.length=0;
-const MH=808, MB=430, half=Math.ceil(weeks.length/2), cell=432/half;
+const MH=708, MB=330, half=Math.ceil(weeks.length/2), cell=432/half;
 rect(0,0,480,MH,'#0c1d2c');rect(0,0,480,3,'#22485d');rect(0,MH-3,480,3,'#22485d');
-rect(24,36,4,24,'#78d5dc');txt(40,57,'CONTRIBUTION CITY',24,'#78d5dc',700);
-([[24,122,fmt(sum),'CONTRIBUTIONS',58],[24,200,fmt(active)+' / '+counts.length,'ACTIVE DAYS',36],[270,200,fmt(peak),'BUSIEST DAY',36]] as const).forEach(([x,y,v,label,size])=>{txt(x,y,v,size,'#d5e0de',700);txt(x,y+26,label,18,'#85a6b7',600)});
-rect(24,250,432,180,'#0b2235');rect(24,250,432,50,'#0a1a2c');rect(24,300,432,45,'#0d283c');
+rect(24,36,4,20,'#78d5dc');txt(38,52,'CONTRIBUTION CITY',18,'#78d5dc',700);
+([[24,fmt(sum),'CONTRIBUTIONS'],[190,fmt(active)+' / '+counts.length,'ACTIVE DAYS'],[342,fmt(peak),'BUSIEST DAY']] as const).forEach(([x,v,label])=>{txt(x,102,v,27,'#d5e0de',700);txt(x,126,label,16,'#85a6b7',600)});
+rect(24,150,432,180,'#0b2235');rect(24,150,432,50,'#0a1a2c');rect(24,200,432,45,'#0d283c');
 add('<g class="sky-stars">');
-for(let i=0;i<30;i++)rect(26+Math.floor(rand()*426),254+Math.floor(rand()*70),2,2,'#50798a','opacity=".38"');
+for(let i=0;i<30;i++)rect(26+Math.floor(rand()*426),154+Math.floor(rand()*70),2,2,'#50798a','opacity=".38"');
 add('</g><g id="sky-orb">');
-rect(56,266,18,4,'#80b5c2');rect(52,270,26,14,'#80b5c2');rect(56,284,18,4,'#80b5c2');rect(66,264,12,14,'#0a1a2c');add('</g>');
+rect(56,166,18,4,'#80b5c2');rect(52,170,26,14,'#80b5c2');rect(56,184,18,4,'#80b5c2');rect(66,164,12,14,'#0a1a2c');add('</g>');
 drawBuildings(25,430/weeks.length,2,2,MB,150);
 rect(24,MB,432,3,'#4b8c9c');rect(24,MB+3,432,8,'#0a1828');
-txt(24,468,'One building = one week',18,'#85a6b7');txt(456,468,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
+txt(24,368,'One building = one week',18,'#85a6b7');txt(456,368,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
 let labeled=-1;
 counts.forEach((n,i)=>{
- const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?656:516;
- if(d.getUTCDate()<=7&&d.getUTCMonth()!==labeled){txt(x,top-9,d.toLocaleString('en-US',{month:'short',timeZone:'UTC'}),17,'#85a6b7');labeled=d.getUTCMonth()}
+ const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?556:416;
+ if(d.getUTCDate()<=7&&d.getUTCMonth()!==labeled){txt(Math.min(x,428),top-9,d.toLocaleString('en-US',{month:'short',timeZone:'UTC'}),17,'#85a6b7');labeled=d.getUTCMonth()}
  rect(x,top+d.getUTCDay()*15,cell-3,12,color(n));
 });
-legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,774,16,14,colors[i]);txt(x+22,787,label,17,'#d5e0de')});
+legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,674,16,14,colors[i]);txt(x+22,687,label,17,'#d5e0de')});
 writeFileSync(resolve(root,'assets/activity-mobile.svg'),render(480,MH));
 writeFileSync(resolve(root,'data/activity-summary.json'),JSON.stringify({start:data.start,end:data.end,sum,active,peak,peakDay,weekMax,days:counts.length})+'\n');
 console.log({sum,active,peak,peakDay,weekMax,days:counts.length});

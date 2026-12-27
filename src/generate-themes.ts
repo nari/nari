@@ -32,7 +32,7 @@ function convert(svg:string,name:string,theme:Theme){
  let out=svg.replace(/#[0-9a-f]{6}\b/gi,m=>(palette as Record<string,string>)[m.toLowerCase()]??m);
  if(file==='cat.svg'||file==='activity.svg'){
    out=out.replace(/<g class="sky-stars">[\s\S]*?<\/g>/,'');
-   const sun=file==='cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):mobile?(theme==='morning'?orb(48,262,32,'#f6edbd'):orb(110,300,48,'#ffd49a')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
+   const sun=file==='cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):mobile?(theme==='morning'?orb(48,162,32,'#f6edbd'):orb(110,200,48,'#ffd49a')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
    out=out.replace(/<g id="sky-orb">[\s\S]*?<\/g>/,sun);
    if(file==='cat.svg')out=out.replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme} rain.`);
  }

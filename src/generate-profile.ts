@@ -19,12 +19,13 @@ header+=rect(934,45,216,178,panel)+rect(934,45,216,3,edge)+rect(958,72,10,10,cya
 header+=txt(959,127,'>_ ',54,cyan,500,true)+rect(960,153,98,6,dim)+rect(960,170,140,6,dim)+rect(960,187,65,6,dim);
 header+=`<rect x="1043" y="107" width="17" height="6" fill="${cyan}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
 save('header.svg',svg(264,cfg.name+' (@'+cfg.handle+')',header));
-// Mobile panels are laid out on a 480px canvas, so text stays readable on a phone.
-const MW=480, MX=24;
+// Mobile panels use a 480px canvas shown about 320px wide on a phone, so 1.5 units = 1px.
+// Sizes follow GitHub's own mobile type scale: name 24px, heading 16px, body 14px, label 12px.
+const MW=480, MX=24, F={name:36,heading:24,body:21,label:18};
 const cursor=(x:number,y:number)=>`<rect x="${x}" y="${y}" width="14" height="5" fill="${cyan}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
-let headerM=rect(MX,36,4,24,cyan)+txt(40,56,'HELLO, I’M',22,muted,600,true)+txt(MX,132,cfg.handle,76,pale,700)+txt(MX,176,cfg.name,26,cyan,500,true)+txt(MX,222,cfg.headline,26,muted);
+let headerM=rect(MX,36,4,20,cyan)+txt(38,52,'HELLO, I’M',F.label,muted,600,true)+txt(MX,100,cfg.handle,F.name,pale,700)+txt(MX,134,cfg.name,F.body,cyan,500,true)+txt(MX,172,cfg.headline,F.body,muted);
 headerM+=rect(322,36,134,100,panel)+rect(322,36,134,3,edge)+rect(336,54,9,9,cyan)+txt(352,64,'MIDNIGHT',16,muted,400,true)+txt(336,104,'>_',38,cyan,500,true)+cursor(392,92)+rect(336,118,90,5,dim);
-save('header-mobile.svg',svg(250,cfg.name+' (@'+cfg.handle+')',headerM,MW));
+save('header-mobile.svg',svg(198,cfg.name+' (@'+cfg.handle+')',headerM,MW));
 let about=rect(48,40,4,24,cyan)+txt(64,60,'ABOUT ME',22,cyan,600,true)+txt(48,115,cfg.role,36,pale,650);
 cfg.about.forEach((s:string,i:number)=>about+=txt(49,161+i*36,s,25,muted));
 save('about.svg',svg(Math.max(228,190+cfg.about.length*36),'About me',about));
@@ -33,26 +34,26 @@ function wrap(s:string,max:number){
  for(const word of s.split(' ')){const last=lines.at(-1)!;if(last&&(last+' '+word).length>max)lines.push(word);else lines[lines.length-1]=last?last+' '+word:word}
  return lines;
 }
-let aboutM=rect(MX,36,4,24,cyan)+txt(40,56,'ABOUT ME',22,cyan,600,true), ay=106;
-for(const line of cfg.role.split(' · ')){aboutM+=txt(MX,ay,line,34,pale,650);ay+=42}
-for(const paragraph of cfg.about){ay+=10;for(const line of wrap(paragraph,34)){aboutM+=txt(MX,ay,line,24,muted);ay+=32}}
+let aboutM=rect(MX,36,4,20,cyan)+txt(38,52,'ABOUT ME',F.label,cyan,600,true), ay=94;
+for(const line of cfg.role.split(' · ')){aboutM+=txt(MX,ay,line,F.heading,pale,650);ay+=32}
+for(const paragraph of cfg.about){ay+=10;for(const line of wrap(paragraph,40)){aboutM+=txt(MX,ay,line,F.body,muted);ay+=30}}
 save('about-mobile.svg',svg(ay+4,'About me',aboutM,MW));
 type Category={title:string,items:string[]};
 const stackAlt=cfg.stack.map((c:Category)=>c.title+': '+c.items.join(', ')).join('; ');
 if(cfg.stack.length){
- for(const [file,left,width] of [['stack.svg',48,1200],['stack-mobile.svg',MX,MW]] as const){
- let stack=rect(left,40,4,24,cyan)+txt(left+16,60,'TECH STACK',22,cyan,600,true), y=108;
+ for(const [file,left,width,size,chip] of [['stack.svg',48,1200,22,42],['stack-mobile.svg',MX,MW,F.label,34]] as const){
+ let stack=rect(left,40,4,24,cyan)+txt(left+16,60,'TECH STACK',size,cyan,600,true), y=108;
  for(const c of cfg.stack as Category[]){
-  stack+=txt(left,y,c.title,21,muted,600);y+=16;
+  stack+=txt(left,y,c.title,Math.min(21,size),muted,600);y+=16;
   let x=left;
   for(const s of c.items){
-   // SVG cannot measure text, so estimate 12.5px per character to size and wrap chips.
-   const w=Math.ceil(s.length*12.5)+34;
-   if(x+w>width-left){x=left;y+=52}
-   stack+=rect(x,y,w,42,panel)+rect(x,y,3,42,cyan)+txt(x+17,y+28,s,22,pale,500);
+   // SVG cannot measure text, so estimate the width per character to size and wrap chips.
+   const w=Math.ceil(s.length*12.5*size/22)+34;
+   if(x+w>width-left){x=left;y+=chip+10}
+   stack+=rect(x,y,w,chip,panel)+rect(x,y,3,chip,cyan)+txt(x+17,y+chip/2+Math.round(size/3),s,size,pale,500);
    x+=w+10;
   }
-  y+=82;
+  y+=chip+40;
  }
  save(file,svg(y-8,'Tech stack',stack,width));
  }
