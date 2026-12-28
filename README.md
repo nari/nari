@@ -1,6 +1,6 @@
 <picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/header-mobile.svg"><img src="./assets/themes/morning/header.svg" width="100%" alt="Narimasa Iwabuchi (@nari) — A little code, a little quiet."></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/cat-mobile.svg"><img src="./assets/themes/morning/cat.svg" width="100%" alt="An animated rainy city with a sleeping gray-and-white cat"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/cat-mobile.svg"><img src="./assets/themes/morning/cat.svg" width="100%" alt="An animated city with a sleeping gray-and-white cat"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/activity-mobile.svg"><img src="./assets/themes/morning/activity.svg" width="100%" alt="Contribution City: 18418 contributions across 365 days (2025-12-28 to 2026-12-27); 323 active days; peak day 213. Weekly totals determine building heights; each train car represents one week, each window one day."></picture>
 

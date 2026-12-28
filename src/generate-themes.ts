@@ -34,7 +34,8 @@ function convert(svg:string,name:string,theme:Theme){
    out=out.replace(/<g class="sky-stars">[\s\S]*?<\/g>/,'');
    const sun=file==='cat.svg'?(theme==='morning'?orb(190,12,12,'#f2e9bd'):orb(116,25,16,'#ffce98')):mobile?(theme==='morning'?orb(48,162,32,'#f6edbd'):orb(110,200,48,'#ffd49a')):(theme==='morning'?orb(1030,173,32,'#f6edbd'):orb(730,230,48,'#ffd49a'));
    out=out.replace(/<g id="sky-orb"(?: [^>]+)?>[\s\S]*?<\/g>/,sun);
-   if(file==='cat.svg')out=out.replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme} rain.`);
+   // It only rains at night.
+   if(file==='cat.svg')out=out.replace(/<rect [^>]*class="rain"[^>]*\/>\n?/g,'').replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme}.`);
  }
  if(file==='header.svg')out=out.replace('MIDNIGHT',theme==='morning'?'MORNING':'EVENING');
  return out;
@@ -43,7 +44,7 @@ for(const theme of themes){
  const dir=resolve(root,'assets/themes',theme);mkdirSync(dir,{recursive:true});
  for(const file of files){const s=convert(readFileSync(resolve(root,'assets',file),'utf8'),file,theme);writeFileSync(resolve(dir,file),s)}
 }
-const readme=readFileSync(resolve(root,'README.md'),'utf8').replace(/\.\/assets\/(?:themes\/(?:morning|evening|night)\/)?([\w-]+\.svg)/g,'./assets/themes/'+current+'/$1').replace('An animated rainy night with a sleeping gray-and-white cat','An animated rainy city with a sleeping gray-and-white cat');
+const readme=readFileSync(resolve(root,'README.md'),'utf8').replace(/\.\/assets\/(?:themes\/(?:morning|evening|night)\/)?([\w-]+\.svg)/g,'./assets/themes/'+current+'/$1').replace(/An animated (?:rainy )?(?:night|city) with/,`An animated ${current==='night'?'rainy ':''}city with`);
 writeFileSync(resolve(root,'README.md'),readme);
 // The preview shows exactly what README.md shows.
 const html=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight profile</title><style>body{margin:0;padding:24px 16px;background:#0d1117;color:#f0f6fc;font:16px/1.5 system-ui}main{width:min(860px,100%);margin:auto;display:grid;gap:8px}img[width]{width:100%;display:block}h2{margin:16px 0 0;padding-bottom:6px;border-bottom:1px solid #3d444d}p{margin:0 0 8px}</style><main>${readme}</main></html>`;
