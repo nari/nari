@@ -74,7 +74,7 @@ function drawRail(x:number,y:number,w:number,mobile:boolean){
  add('</g></g>');
 }
 drawRail(48,376,1104,false);
-txt(48,432,'One building / car = one week · train windows = daily counts',19,'#85a6b7');txt(1150,432,'Peak week: '+fmt(weekMax),19,'#85a6b7',500,'end');
+txt(1150,432,'Peak week: '+fmt(weekMax),19,'#85a6b7',500,'end');
 // Familiar calendar grid: exact day-level values and month labels, not decorative data.
 const y0=482, cellW=step-3, cellH=15, dy=19;
 ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((d,i)=>txt(48,y0+i*dy+12,d,16,'#85a6b7'));
@@ -92,7 +92,7 @@ const render=(w:number,h:number)=>`<svg xmlns="http://www.w3.org/2000/svg" width
 writeFileSync(resolve(root,'assets/activity.svg'),render(1200,692));
 // Mobile: a 480px canvas with stacked metrics and the calendar split into two half-year rows.
 shapes.length=0;
-const MH=750, MB=330, half=Math.ceil(weeks.length/2), cell=432/half;
+const MH=734, MB=330, half=Math.ceil(weeks.length/2), cell=432/half;
 rect(0,0,480,MH,'#0c1d2c');rect(0,0,480,3,'#22485d');rect(0,MH-3,480,3,'#22485d');
 rect(24,36,4,20,'#78d5dc');txt(38,52,'CONTRIBUTION CITY',18,'#78d5dc',700);
 ([[24,fmt(sum),'CONTRIBUTIONS'],[190,fmt(active)+' / '+counts.length,'ACTIVE DAYS'],[342,fmt(peak),'BUSIEST DAY']] as const).forEach(([x,v,label])=>{txt(x,102,v,27,'#d5e0de',700);txt(x,126,label,16,'#85a6b7',600)});
@@ -104,15 +104,14 @@ rect(56,166,18,4,'#80b5c2');rect(52,170,26,14,'#80b5c2');rect(56,184,18,4,'#80b5
 drawBuildings(25,430/weeks.length,2,2,MB,150);
 rect(24,MB,432,3,'#4b8c9c');rect(24,MB+3,432,8,'#0a1828');
 drawRail(24,341,432,true);
-txt(24,402,'Car / building = week',18,'#85a6b7');txt(456,402,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
+txt(456,402,'Peak: '+fmt(weekMax),18,'#85a6b7',500,'end');
 let labeled=-1;
 counts.forEach((n,i)=>{
- const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?598:458;
+ const d=dateAt(i),w=Math.floor((i+offset)/7),lower=w>=half,x=24+(w%half)*cell,top=lower?582:442;
  if(d.getUTCDate()<=7&&d.getUTCMonth()!==labeled){txt(Math.min(x,428),top-9,d.toLocaleString('en-US',{month:'short',timeZone:'UTC'}),17,'#85a6b7');labeled=d.getUTCMonth()}
  rect(x,top+d.getUTCDay()*15,cell-3,12,color(n));
 });
-legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,716,16,14,colors[i]);txt(x+22,729,label,17,'#d5e0de')});
-txt(24,421,'Windows = daily activity',15,'#85a6b7');
+legend.forEach((label,i)=>{const x=[24,76,160,258,356][i];rect(x,700,16,14,colors[i]);txt(x+22,713,label,17,'#d5e0de')});
 writeFileSync(resolve(root,'assets/activity-mobile.svg'),render(480,MH));
 writeFileSync(resolve(root,'data/activity-summary.json'),JSON.stringify({start:data.start,end:data.end,sum,active,peak,peakDay,weekMax,days:counts.length})+'\n');
 console.log({sum,active,peak,peakDay,weekMax,days:counts.length});
