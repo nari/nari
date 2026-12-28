@@ -1,4 +1,5 @@
-// Original animated About me panel. No image APIs, JavaScript in SVG, or external dependencies.
+import {readFileSync} from 'node:fs';
+// Original animated About me and footer panels. No image APIs, JavaScript in SVG, or external dependencies.
 const esc=(s:string)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!));
 const bg='#0c1d2c', panel='#102638', edge='#22485d', cyan='#78d5dc', pale='#d5e0de', muted='#85a6b7', dim='#315769';
 // GitHub's own code font stack. Bare monospace falls back to Courier in Safari.
@@ -46,4 +47,43 @@ export function aboutTerminal(role:string,about:string[],mobile:boolean){
   +text(x+68,top+bar/2+5,'nari@dev ~',mobile?14:16,muted,400,true);
  const css=`<style>.show{animation-duration:${cycle}s;animation-iteration-count:infinite;animation-timing-function:step-end}.cursor{animation:blink 1.1s step-end infinite}@keyframes blink{0%{fill-opacity:1}50%{fill-opacity:0}}@media(prefers-reduced-motion:reduce){.show,.cursor{animation:none!important}}${style}</style>`;
  return svg(w,h,'About me: '+role+' — '+about.join(' '),css+frame+body);
+}
+
+// One 48x56 sprite per cat and pose; the feet stand on y=52. Rects are merged into one path per colour.
+function sprite(name:string){
+ const paths=new Map<string,string>();
+ const source=readFileSync(new URL(`./cats/${name}.svg`,import.meta.url),'utf8');
+ for(const [,x,y,w,h,fill] of source.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"/gi))paths.set(fill,(paths.get(fill)??'')+`M${x} ${y}h${w}v${h}h-${w}z`);
+ if(!paths.size)throw Error('Empty sprite: '+name);
+ return Array.from(paths,([fill,d])=>`<path fill="${fill}" d="${d}"/>`).join('');
+}
+// The six cats: mostly seen from behind, each turning around or lying down on its own clock.
+const cats=[['01-monaka',34,-3],['02-nenemaru',41,-27],['03-yubeshi',37,-14],['04-daifuku',43,-8],['05-kintsuba',31,-21],['06-mitarashi',39,-1]] as const;
+export function catFooter(mobile:boolean){
+ const w=mobile?480:1200, h=mobile?372:228, perRow=mobile?3:6, scale=3, slot=(w-48)/perRow, message='Thanks for stopping by!';
+ let body='';
+ cats.forEach(([name,seconds,delay],i)=>{
+  const row=Math.floor(i/perRow), x=24+(i%perRow)*slot+(slot-48*scale)/2, y=mobile?[-20,150][row]:12;
+  const clock=(pose:string)=>`class="${pose}" style="animation-duration:${seconds}s;animation-delay:${delay}s"`;
+  if(i%perRow===0)body+=rect(24,y+52*scale,w-48,3,edge);
+  body+=`<g transform="translate(${x} ${y}) scale(${scale})" shape-rendering="crispEdges">`
+   +['back','front','relax'].map(pose=>`<g ${clock(pose)}>${sprite(name+'-'+pose)}</g>`).join('')
+   // Mitarashi's halo floats, and comes down when the cat lies down.
+   +(name==='06-mitarashi'?`<g ${clock('halo')}><g class="float">${sprite(name+'-halo')}</g></g>`:'')+'</g>';
+ });
+ const cycle=30, size=mobile?21:22, pct=(t:number)=>(t/cycle*100).toFixed(2);
+ let style='';
+ const typed=Array.from(message+'█').map((c,i)=>{
+  const id='bye'+i;
+  // The cursor (last character) blinks once a second; fill-opacity because tspans may ignore opacity.
+  const blinks=c==='█'?Array.from({length:25},(_,k)=>`${pct(4+k)}%{fill-opacity:0}${pct(4.5+k)}%{fill-opacity:1}`).join(''):'';
+  style+=`@keyframes ${id}{0%{fill-opacity:0}${pct(1+i*.09)}%{fill-opacity:1}${blinks}98%,100%{fill-opacity:0}}`;
+  return `<tspan class="typed" style="animation-name:${id}">${esc(c)}</tspan>`;
+ }).join('');
+ body+=`<text x="${w/2+size*.3}" y="${h-24}" text-anchor="middle" font-family="${mono}" font-size="${size}" font-weight="600" fill="${pale}" xml:space="preserve">${typed}</text>`;
+ const css=`<style>.back,.front,.relax,.halo{animation-timing-function:step-end;animation-iteration-count:infinite}.front,.relax{opacity:0}.back{animation-name:back}.front{animation-name:front}.relax{animation-name:relax}.halo{animation-name:halo}`
+  +`@keyframes back{0%{opacity:1}30%{opacity:0}42%{opacity:1}62%{opacity:0}94%{opacity:1}}@keyframes front{0%{opacity:0}30%{opacity:1}42%{opacity:0}90%{opacity:1}94%{opacity:0}}@keyframes relax{0%{opacity:0}62%{opacity:1}90%{opacity:0}}@keyframes halo{0%{transform:translateY(0)}62%{transform:translateY(7px)}90%{transform:translateY(0)}}`
+  +`.float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-1px)}}.typed{animation:${cycle}s step-end infinite}`
+  +`@media(prefers-reduced-motion:reduce){.back,.front,.relax,.halo,.float,.typed{animation:none!important}}${style}</style>`;
+ return svg(w,h,'Six cats sitting in a row, one of them wearing a halo. '+message,css+body);
 }

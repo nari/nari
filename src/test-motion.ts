@@ -14,5 +14,8 @@ for(const theme of ['morning','evening','night'])for(const suffix of ['','-mobil
  assert.equal((activity.match(/<title>Week of /g)||[]).length,weeks*2);
  for(const svg of [activity,about])assert(svg.includes('prefers-reduced-motion'));
  assert(activity.includes('train-run'));assert(about.includes('>$</tspan>'));
+ const footer=file('footer');
+ for(const pose of ['back','front','relax'])assert.equal(footer.split(`class="${pose}"`).length-1,6);
+ assert.equal(footer.split('class="halo"').length-1,1);assert(footer.includes('prefers-reduced-motion'));
 }
 console.log('Weekly encoding, totals, 3 themes × 2 layouts passed.');

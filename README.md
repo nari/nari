@@ -60,4 +60,4 @@
 <img src="https://img.shields.io/badge/RAG-1F7A9C?style=flat-square" alt="RAG">
 <img src="https://img.shields.io/badge/AI_Automation-1F806B?style=flat-square" alt="AI Automation"></p>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/footer-mobile.svg"><img src="./assets/themes/night/footer.svg" width="100%" alt="Animated cat pawprints"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/footer-mobile.svg"><img src="./assets/themes/night/footer.svg" width="100%" alt="Six pixel-art cats, one of them wearing a halo. Thanks for stopping by!"></picture>
