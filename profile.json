@@ -10,16 +10,9 @@
     "A proud cat lover — always curious, always building. 🐈"
   ],
   "stack": [
-    { "title": "Languages", "items": [
-      {"name": "Ruby", "color": "CC342D", "logo": "ruby"},
-      {"name": "Java", "color": "B86B2B", "logo": "openjdk"},
+    { "title": "Frontend", "items": [
       {"name": "TypeScript", "color": "3178C6", "logo": "typescript"},
       {"name": "JavaScript", "color": "A37B00", "logo": "javascript"},
-      {"name": "Swift", "color": "E0452C", "logo": "swift"},
-      {"name": "Go", "color": "007D9C", "logo": "go"},
-      {"name": "SQL", "color": "4A6785"}
-    ] },
-    { "title": "Frontend", "items": [
       {"name": "Next.js", "color": "57606A", "logo": "nextdotjs"},
       {"name": "React", "color": "087EA4", "logo": "react"},
       {"name": "Vue.js", "color": "35946A", "logo": "vuedotjs"},
@@ -27,8 +20,14 @@
       {"name": "Tailwind CSS", "color": "0891B2", "logo": "tailwindcss"}
     ] },
     { "title": "Backend", "items": [
+      {"name": "Ruby", "color": "CC342D", "logo": "ruby"},
       {"name": "Ruby on Rails", "color": "D30001", "logo": "rubyonrails"},
+      {"name": "Java", "color": "B86B2B", "logo": "openjdk"},
+      {"name": "Go", "color": "007D9C", "logo": "go"},
       {"name": "Node.js", "color": "3C873A", "logo": "nodedotjs"}
+    ] },
+    { "title": "Mobile", "items": [
+      {"name": "Swift", "color": "E0452C", "logo": "swift"}
     ] },
     { "title": "Cloud & Infrastructure", "items": [
       {"name": "AWS", "color": "B86E00"},
@@ -40,6 +39,7 @@
       {"name": "GitHub Actions", "color": "2088FF", "logo": "githubactions"}
     ] },
     { "title": "Data & Storage", "items": [
+      {"name": "SQL", "color": "4A6785"},
       {"name": "MySQL", "color": "4479A1", "logo": "mysql"},
       {"name": "PostgreSQL", "color": "4169E1", "logo": "postgresql"},
       {"name": "Redis", "color": "C6302B", "logo": "redis"},
