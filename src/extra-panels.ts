@@ -49,16 +49,36 @@ export function aboutTerminal(role:string,about:string[],mobile:boolean){
  return svg(w,h,'About me: '+role+' — '+about.join(' '),css+frame+body);
 }
 
-// One 48x56 sprite per cat and pose; the feet stand on y=52. Rects are merged into one path per colour.
-function sprite(name:string){
- const paths=new Map<string,string>();
+// One 48x56 sprite per cat and pose; the feet stand on y=52.
+function pixels(name:string){
+ const grid=new Map<string,string>();
  const source=readFileSync(new URL(`./cats/${name}.svg`,import.meta.url),'utf8');
- for(const [,x,y,w,h,fill] of source.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"/gi))paths.set(fill,(paths.get(fill)??'')+`M${x} ${y}h${w}v${h}h-${w}z`);
- if(!paths.size)throw Error('Empty sprite: '+name);
+ for(const [,x,y,w,h,fill] of source.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"/gi))
+  for(let dy=0;dy<+h;dy++)for(let dx=0;dx<+w;dx++)grid.set(`${+x+dx} ${+y+dy}`,fill);
+ if(!grid.size)throw Error('Empty sprite: '+name);
+ return grid;
+}
+// One path per colour, made of horizontal runs. With a base pose, only the pixels that differ are drawn on top of it.
+function sprite(name:string,baseName?:string){
+ const grid=pixels(name), base=baseName?pixels(baseName):new Map<string,string>(), paths=new Map<string,string>();
+ for(const key of base.keys())if(!grid.has(key))throw Error(name+' clears a pixel of '+baseName);
+ for(let y=0;y<56;y++)for(let x=0;x<48;){
+  const fill=grid.get(`${x} ${y}`), start=x;
+  if(!fill||base.get(`${x} ${y}`)===fill){x++;continue}
+  while(grid.get(`${x} ${y}`)===fill&&base.get(`${x} ${y}`)!==fill)x++;
+  paths.set(fill,(paths.get(fill)??'')+`M${start} ${y}h${x-start}v1h-${x-start}z`);
+ }
  return Array.from(paths,([fill,d])=>`<path fill="${fill}" d="${d}"/>`).join('');
 }
-// The six cats: mostly seen from behind, each turning around or lying down on its own clock.
+// The six cats: mostly seen from behind, each turning around, yawning, lying down and grooming on its own clock.
 const cats=[['01-monaka',34,-3],['02-nenemaru',41,-27],['03-yubeshi',37,-14],['04-daifuku',43,-8],['05-kintsuba',31,-21],['06-mitarashi',39,-1]] as const;
+// When each pose is visible, in percent of a cat's cycle. Grooming and yawning are drawn over the front pose.
+const poses:Record<string,number[][]>={
+ back:[[0,30],[42,60],[97,100]], front:[[30,42],[82,97]], relax:[[60,82]],
+ yawn1:[[33,34.5],[38.5,39.5]], yawn2:[[34.5,38.5]],
+ groom1:[[84,85.2],[86.4,87.6],[88.8,90],[91.2,92.4],[93.6,94.8]], groom2:[[85.2,86.4],[87.6,88.8],[90,91.2],[92.4,93.6]]
+};
+const poseFrames=(name:string)=>`@keyframes ${name}{${poses[name][0][0]?'0%{opacity:0}':''}${poses[name].map(([on,off])=>`${on}%{opacity:1}${off<100?off+'%{opacity:0}':''}`).join('')}}`;
 export function catFooter(mobile:boolean){
  const w=mobile?480:1200, h=mobile?372:228, perRow=mobile?3:6, scale=3, slot=(w-48)/perRow, message='Thanks for stopping by!';
  let body='';
@@ -67,7 +87,7 @@ export function catFooter(mobile:boolean){
   const clock=(pose:string)=>`class="${pose}" style="animation-duration:${seconds}s;animation-delay:${delay}s"`;
   if(i%perRow===0)body+=rect(24,y+52*scale,w-48,3,edge);
   body+=`<g transform="translate(${x} ${y}) scale(${scale})" shape-rendering="crispEdges">`
-   +['back','front','relax'].map(pose=>`<g ${clock(pose)}>${sprite(name+'-'+pose)}</g>`).join('')
+   +Object.keys(poses).map(pose=>`<g ${clock(pose)}>${sprite(name+'-'+pose,/\d$/.test(pose)?name+'-front':undefined)}</g>`).join('')
    // Mitarashi's halo floats, and comes down when the cat lies down.
    +(name==='06-mitarashi'?`<g ${clock('halo')}><g class="float">${sprite(name+'-halo')}</g></g>`:'')+'</g>';
  });
@@ -81,9 +101,10 @@ export function catFooter(mobile:boolean){
   return `<tspan class="typed" style="animation-name:${id}">${esc(c)}</tspan>`;
  }).join('');
  body+=`<text x="${w/2+size*.3}" y="${h-24}" text-anchor="middle" font-family="${mono}" font-size="${size}" font-weight="600" fill="${pale}" xml:space="preserve">${typed}</text>`;
- const css=`<style>.back,.front,.relax,.halo{animation-timing-function:step-end;animation-iteration-count:infinite}.front,.relax{opacity:0}.back{animation-name:back}.front{animation-name:front}.relax{animation-name:relax}.halo{animation-name:halo}`
-  +`@keyframes back{0%{opacity:1}30%{opacity:0}42%{opacity:1}62%{opacity:0}94%{opacity:1}}@keyframes front{0%{opacity:0}30%{opacity:1}42%{opacity:0}90%{opacity:1}94%{opacity:0}}@keyframes relax{0%{opacity:0}62%{opacity:1}90%{opacity:0}}@keyframes halo{0%{transform:translateY(0)}62%{transform:translateY(7px)}90%{transform:translateY(0)}}`
+ const names=Object.keys(poses), all=names.map(n=>'.'+n).join(',');
+ const css=`<style>${all},.halo{animation-timing-function:step-end;animation-iteration-count:infinite}${all}{opacity:0}.back{opacity:1}.halo{animation-name:halo}`
+  +names.map(n=>`.${n}{animation-name:${n}}${poseFrames(n)}`).join('')+`@keyframes halo{0%{transform:translateY(0)}${poses.relax[0][0]}%{transform:translateY(7px)}${poses.relax[0][1]}%{transform:translateY(0)}}`
   +`.float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-1px)}}.typed{animation:${cycle}s step-end infinite}`
-  +`@media(prefers-reduced-motion:reduce){.back,.front,.relax,.halo,.float,.typed{animation:none!important}}${style}</style>`;
+  +`@media(prefers-reduced-motion:reduce){${all},.halo,.float,.typed{animation:none!important}}${style}</style>`;
  return svg(w,h,'Six cats sitting in a row, one of them wearing a halo. '+message,css+body);
 }
