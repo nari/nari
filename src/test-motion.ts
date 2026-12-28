@@ -8,6 +8,7 @@ for(const theme of ['morning','evening','night'])for(const suffix of ['','-mobil
  const file=(name:string)=>readFileSync(new URL('../assets/themes/'+theme+'/'+name+suffix+'.svg',import.meta.url),'utf8');
  const activity=file('activity'),about=file('about');
  assert.equal((file('cat').match(/class="rain"/g)||[]).length>0,theme==='night');
+ assert.equal(file('cat').includes('class="awake"'),theme==='morning');
  assert(!activity.includes("CONTRIBUTION CONSTELLATION"));
  assert(!activity.includes("Lunar age"));
  assert.equal((activity.match(/<title>Week of /g)||[]).length,weeks*2);

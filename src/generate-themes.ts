@@ -25,6 +25,9 @@ const city={
  evening:{...base.evening,'#0b2235':'#d39388','#0a1a2c':'#694968','#0d283c':'#a76a7b','#123249':'#785367','#183d53':'#603f53','#326579':'#a87578','#6bc1cd':'#e8b38e','#172f43':'#493644','#24516a':'#795469','#2e8194':'#b77882','#51bac5':'#eba98b','#a2e8e5':'#ffe2ad','#4b8c9c':'#d59e83','#0a1828':'#493345'}
 };
 const orb=(x:number,y:number,size:number,fill:string)=>`<g id="sky-orb"><rect x="${x+size*.25}" y="${y}" width="${size*.5}" height="${size}" fill="${fill}"/><rect x="${x}" y="${y+size*.25}" width="${size}" height="${size*.5}" fill="${fill}"/><rect x="${x+size*.125}" y="${y+size*.125}" width="${size*.75}" height="${size*.75}" fill="${fill}"/></g>`;
+// Drowsy half-open eyes, drawn over the closed ones. Hiding them for a moment makes a blink.
+const eye=(x:number)=>`<rect x="${x}" y="62" width="3" height="1" fill="#273b49"/><rect x="${x}" y="63" width="3" height="1" fill="#e0b050"/><rect x="${x}" y="64" width="3" height="1" fill="#bd8a3a"/><rect x="${x+1}" y="63" width="1" height="2" fill="#273b49"/>`;
+const awake=`<style>.awake{animation:cat-blink 8s step-end infinite}@keyframes cat-blink{0%{opacity:1}55%{opacity:0}60%{opacity:1}91%{opacity:0}94%{opacity:1}}@media(prefers-reduced-motion:reduce){.awake{animation:none}}</style><g class="awake">${eye(137)}${eye(147)}</g>`;
 function convert(svg:string,name:string,theme:Theme){
  const mobile=name.endsWith('-mobile.svg'), file=name.replace('-mobile','');
  if(theme==='night')return svg;
@@ -37,6 +40,7 @@ function convert(svg:string,name:string,theme:Theme){
    // It only rains at night.
    if(file==='cat.svg')out=out.replace(/<rect [^>]*class="rain"[^>]*\/>\n?/g,'').replace('A sleeping long-haired gray-and-white cat beside a laptop, overlooking a cyan-lit city in the rain.',`A sleeping long-haired gray-and-white cat beside a laptop, overlooking the city in the ${theme}.`);
  }
+ if(file==='cat.svg'&&theme==='morning')out=out.replace('Sleeping Cat','Drowsy Cat').replace('A sleeping long-haired','A drowsy long-haired').replace('</svg>',awake+'\n</svg>');
  if(file==='header.svg')out=out.replace('MIDNIGHT',theme==='morning'?'MORNING':'EVENING');
  return out;
 }
@@ -44,7 +48,7 @@ for(const theme of themes){
  const dir=resolve(root,'assets/themes',theme);mkdirSync(dir,{recursive:true});
  for(const file of files){const s=convert(readFileSync(resolve(root,'assets',file),'utf8'),file,theme);writeFileSync(resolve(dir,file),s)}
 }
-const readme=readFileSync(resolve(root,'README.md'),'utf8').replace(/\.\/assets\/(?:themes\/(?:morning|evening|night)\/)?([\w-]+\.svg)/g,'./assets/themes/'+current+'/$1').replace(/An animated (?:rainy )?(?:night|city) with/,`An animated ${current==='night'?'rainy ':''}city with`);
+const readme=readFileSync(resolve(root,'README.md'),'utf8').replace(/\.\/assets\/(?:themes\/(?:morning|evening|night)\/)?([\w-]+\.svg)/g,'./assets/themes/'+current+'/$1').replace(/An animated (?:rainy )?(?:night|city) with a (?:sleeping|drowsy)/,`An animated ${current==='night'?'rainy ':''}city with a ${current==='morning'?'drowsy':'sleeping'}`);
 writeFileSync(resolve(root,'README.md'),readme);
 // The preview shows exactly what README.md shows.
 const html=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight profile</title><style>body{margin:0;padding:24px 16px;background:#0d1117;color:#f0f6fc;font:16px/1.5 system-ui}main{width:min(860px,100%);margin:auto;display:grid;gap:8px}img[width]{width:100%;display:block}h2{margin:16px 0 0;padding-bottom:6px;border-bottom:1px solid #3d444d}p{margin:0 0 8px}</style><main>${readme}</main></html>`;
