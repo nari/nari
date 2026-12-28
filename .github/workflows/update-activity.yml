@@ -4,7 +4,7 @@ on:
   schedule:
     # After 06:00, 16:00 and 19:00 Japan standard time. GitHub may delay or drop scheduled
     # runs, mostly at the top of the hour, so avoid minute 0 and try twice.
-    - cron: '7,37 7,10,21 * * *'
+    - cron: '13,43 7,10,21 * * *'
 permissions:
   contents: write
 concurrency:
@@ -14,8 +14,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Refresh the public calendar (retain last good snapshot on failure)
