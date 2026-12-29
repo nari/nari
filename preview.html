@@ -2,7 +2,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/cat-mobile.svg"><img src="./assets/themes/morning/cat.svg" width="100%" alt="An animated city with a drowsy gray-and-white cat"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/activity-mobile.svg"><img src="./assets/themes/morning/activity.svg" width="100%" alt="Contribution City: 18422 contributions across 366 days (2025-12-28 to 2026-12-28); 324 active days; peak day 213. Weekly totals determine building heights; each train car represents one week, each window one day."></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/activity-mobile.svg"><img src="./assets/themes/morning/activity.svg" width="100%" alt="Contribution City: 18428 contributions across 367 days (2025-12-28 to 2026-12-29); 325 active days; peak day 213. Weekly totals determine building heights; each train car represents one week, each window one day."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/themes/morning/about-mobile.svg"><img src="./assets/themes/morning/about.svg" width="100%" alt="Software Engineer · CEO of Lumos, Inc. — I&apos;m a Japanese software engineer with over a decade of experience. I build across the stack — from web and iOS to cloud infrastructure. AI is an integral part of my development workflow. A proud cat lover — always curious, always building. 🐈"></picture>
 
