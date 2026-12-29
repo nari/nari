@@ -45,5 +45,5 @@ const activity=JSON.parse(readFileSync(resolve(root,'data/activity-summary.json'
 parts.splice(2,0,{file:'activity.svg',alt:`Contribution City: ${activity.sum} contributions across ${activity.days} days (${activity.start} to ${activity.end}); ${activity.active} active days; peak day ${activity.peak}. Weekly totals determine building heights; each train car represents one week, each window one day.`});
 save('footer.svg',catFooter(false));save('footer-mobile.svg',catFooter(true));
 const md=parts.map(p=>{const img=`<picture><source media="(max-width: 600px)" srcset="./assets/${p.file.replace('.svg','-mobile.svg')}"><img src="./assets/${p.file}" width="100%" alt="${esc(p.alt)}"></picture>`;return p.url?`<a href="${esc(p.url)}">${img}</a>`:img}).join('\n\n');
-writeFileSync(resolve(root,'README.md'),md+stack+'\n\n<picture><source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg"><img src="./assets/footer.svg" width="100%" alt="Six pixel-art cats, one of them wearing a halo. Thanks for stopping by!"></picture>\n');
+writeFileSync(resolve(root,'README.md'),md+stack+'\n\n<picture><source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg"><img src="./assets/footer.svg" width="100%" alt="Seven pixel-art cats, one of them wearing a halo. Thanks for stopping by!"></picture>\n');
 console.log(parts.map(p=>p.file).join(', '));

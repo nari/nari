@@ -70,8 +70,8 @@ function sprite(name:string,baseName?:string){
  }
  return Array.from(paths,([fill,d])=>`<path fill="${fill}" d="${d}"/>`).join('');
 }
-// The six cats: mostly seen from behind, each turning around, yawning, lying down and grooming on its own clock.
-const cats=[['01-monaka',34,-3],['02-nenemaru',41,-27],['03-yubeshi',37,-14],['04-daifuku',43,-8],['05-kintsuba',31,-21],['06-mitarashi',39,-1]] as const;
+// The seven cats: mostly seen from behind, each turning around, yawning, lying down and grooming on its own clock.
+const cats=[['01-monaka',34,-3],['02-nenemaru',41,-27],['03-yubeshi',37,-14],['04-daifuku',43,-8],['05-kintsuba',31,-21],['06-mitarashi',39,-1],['07-karintou',35,-31]] as const;
 // When each pose is visible, in percent of a cat's cycle. Grooming and yawning are drawn over the front pose.
 const poses:Record<string,number[][]>={
  back:[[0,30],[42,60],[97,100]], front:[[30,42],[82,97]], relax:[[60,82]],
@@ -80,10 +80,11 @@ const poses:Record<string,number[][]>={
 };
 const poseFrames=(name:string)=>`@keyframes ${name}{${poses[name][0][0]?'0%{opacity:0}':''}${poses[name].map(([on,off])=>`${on}%{opacity:1}${off<100?off+'%{opacity:0}':''}`).join('')}}`;
 export function catFooter(mobile:boolean){
- const w=mobile?480:1200, h=mobile?372:228, perRow=mobile?3:6, scale=3, slot=(w-48)/perRow, message='Thanks for stopping by!';
+ const w=mobile?480:1200, h=mobile?326:228, perRow=mobile?4:7, scale=mobile?2.5:3, slot=(w-48)/perRow, message='Thanks for stopping by!';
  let body='';
  cats.forEach(([name,seconds,delay],i)=>{
-  const row=Math.floor(i/perRow), x=24+(i%perRow)*slot+(slot-48*scale)/2, y=mobile?[-20,150][row]:12;
+  const row=Math.floor(i/perRow), inRow=Math.min(perRow,cats.length-row*perRow);
+  const x=Math.round(w/2+(i%perRow-inRow/2)*slot+(slot-48*scale)/2), y=mobile?[-14,130][row]:12;
   const clock=(pose:string)=>`class="${pose}" style="animation-duration:${seconds}s;animation-delay:${delay}s"`;
   if(i%perRow===0)body+=rect(24,y+52*scale,w-48,3,edge);
   body+=`<g transform="translate(${x} ${y}) scale(${scale})" shape-rendering="crispEdges">`
@@ -106,5 +107,5 @@ export function catFooter(mobile:boolean){
   +names.map(n=>`.${n}{animation-name:${n}}${poseFrames(n)}`).join('')+`@keyframes halo{0%{transform:translateY(0)}${poses.relax[0][0]}%{transform:translateY(7px)}${poses.relax[0][1]}%{transform:translateY(0)}}`
   +`.float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-1px)}}.typed{animation:${cycle}s step-end infinite}`
   +`@media(prefers-reduced-motion:reduce){${all},.halo,.float,.typed{animation:none!important}}${style}</style>`;
- return svg(w,h,'Six cats sitting in a row, one of them wearing a halo. '+message,css+body);
+ return svg(w,h,'Seven cats sitting together, one of them wearing a halo. '+message,css+body);
 }
