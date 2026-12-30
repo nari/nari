@@ -17,8 +17,10 @@ export function parseCalendar(html:string,source:string){
   if(day&&id&&tips.has(id))values.set(day,tips.get(id)!);
  }
  const dates=[...values.keys()].sort();
- if(dates.length<364||dates.length>367)throw new Error('Could not read complete public calendar: '+dates.length+' days');
+ if(dates.length<364||dates.length>372)throw new Error('Could not read complete public calendar: '+dates.length+' days');
  for(let i=1;i<dates.length;i++)if(Date.parse(dates[i])-Date.parse(dates[i-1])!==86400000)throw new Error('Gap in public calendar');
+ // GitHub starts the calendar on a Sunday, so it holds up to a week more than a year.
+ dates.splice(0,dates.length-365);
  return {start:dates[0],end:dates.at(-1),source,counts:dates.map(d=>values.get(d)!)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

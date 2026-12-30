@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const data=JSON.parse(readFileSync(resolve(root,'data/contributions.json'),'utf8'));
 const counts:number[]=data.counts;
-if(counts.length<364||counts.length>367||counts.some(v=>!Number.isSafeInteger(v)||v<0))throw Error('Invalid daily contributions');
+if(counts.length<364||counts.length>365||counts.some(v=>!Number.isSafeInteger(v)||v<0))throw Error('Invalid daily contributions');
 const start=new Date(data.start+'T00:00:00Z');
 const dateAt=(i:number)=>new Date(start.getTime()+i*86400000);
 const offset=start.getUTCDay();
