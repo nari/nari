@@ -1,10 +1,10 @@
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/evening/header-mobile.svg"><img src="./assets/themes/evening/header.svg" width="100%" alt="Narimasa Iwabuchi (@nari) — A little code, a little quiet."></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/header-mobile.svg"><img src="./assets/themes/night/header.svg" width="100%" alt="Narimasa Iwabuchi (@nari) — A little code, a little quiet."></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/evening/cat-mobile.svg"><img src="./assets/themes/evening/cat.svg" width="100%" alt="An animated city with a sleeping gray-and-white cat"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/cat-mobile.svg"><img src="./assets/themes/night/cat.svg" width="100%" alt="An animated rainy city with a sleeping gray-and-white cat"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/evening/activity-mobile.svg"><img src="./assets/themes/evening/activity.svg" width="100%" alt="Contribution City: 18501 contributions across 365 days (2026-01-03 to 2027-01-02); 322 active days; peak day 213. Weekly totals determine building heights; each train car represents one week, each window one day."></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/activity-mobile.svg"><img src="./assets/themes/night/activity.svg" width="100%" alt="Contribution City: 18501 contributions across 365 days (2026-01-03 to 2027-01-02); 322 active days; peak day 213. Weekly totals determine building heights; each train car represents one week, each window one day."></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/evening/about-mobile.svg"><img src="./assets/themes/evening/about.svg" width="100%" alt="Software Engineer · CEO of Lumos, Inc. — I&apos;m a Japanese software engineer with over a decade of experience. I build across the stack — from web and iOS to cloud infrastructure. AI is an integral part of my development workflow. A proud cat lover — always curious, always building. 🐈"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/about-mobile.svg"><img src="./assets/themes/night/about.svg" width="100%" alt="Software Engineer · CEO of Lumos, Inc. — I&apos;m a Japanese software engineer with over a decade of experience. I build across the stack — from web and iOS to cloud infrastructure. AI is an integral part of my development workflow. A proud cat lover — always curious, always building. 🐈"></picture>
 
 <h2>Tech Stack</h2>
 
@@ -60,4 +60,4 @@
 <img src="https://img.shields.io/badge/RAG-1F7A9C?style=flat-square" alt="RAG">
 <img src="https://img.shields.io/badge/AI_Automation-1F806B?style=flat-square" alt="AI Automation"></p>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/themes/evening/footer-mobile.svg"><img src="./assets/themes/evening/footer.svg" width="100%" alt="Seven pixel-art cats, one of them wearing a halo. Thanks for stopping by!"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/themes/night/footer-mobile.svg"><img src="./assets/themes/night/footer.svg" width="100%" alt="Seven pixel-art cats, one of them wearing a halo. Thanks for stopping by!"></picture>
